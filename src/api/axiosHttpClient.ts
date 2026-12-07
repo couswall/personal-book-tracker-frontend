@@ -1,6 +1,7 @@
 import axios, {AxiosError, AxiosInstance, HttpStatusCode} from 'axios';
 import {getEnvVariables} from '@helpers/getEnvVariables';
 import {GENERAL_ERROR_MSGS} from '@constants/errorMessages';
+import {ApiError} from '@api/apiError';
 import {
     IApiErrorResponse,
     IAuthInterceptors,
@@ -24,14 +25,15 @@ const isApiErrorResponse = (data: unknown): data is IApiErrorResponse => {
 
 const handleError = (error: unknown): never => {
     if (error instanceof AxiosError) {
-        if (error.response?.status === HttpStatusCode.InternalServerError) {
-            throw new Error(GENERAL_ERROR_MSGS.SOMETHING_WENT_WRONG);
+        const status = error.response?.status;
+        if (status !== undefined && status >= HttpStatusCode.InternalServerError) {
+            throw new ApiError(GENERAL_ERROR_MSGS.SOMETHING_WENT_WRONG, status);
         }
         const responseData = error.response?.data;
         if (isApiErrorResponse(responseData)) {
-            throw new Error(responseData.error.message);
+            throw new ApiError(responseData.error.message, status);
         }
-        throw new Error(GENERAL_ERROR_MSGS.UNKNOWN_ERROR);
+        throw new ApiError(GENERAL_ERROR_MSGS.UNKNOWN_ERROR, status);
     }
     throw new Error(GENERAL_ERROR_MSGS.UNKNOWN_ERROR);
 };
@@ -69,6 +71,19 @@ const buildAdapter = (instance: AxiosInstance): IHttpClient => ({
     ): Promise<T> {
         try {
             const {data} = await instance.put<T>(url, body, {params: config?.params});
+            return data;
+        } catch (error) {
+            return handleError(error);
+        }
+    },
+
+    async patch<T, P extends object = Record<string, unknown>>(
+        url: string,
+        body?: unknown,
+        config?: IHttpRequestConfig<P>
+    ): Promise<T> {
+        try {
+            const {data} = await instance.patch<T>(url, body, {params: config?.params});
             return data;
         } catch (error) {
             return handleError(error);
