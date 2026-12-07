@@ -36,6 +36,10 @@ export const Book = () => {
         return getBookshelvesWithStatus({apiBookId: id, setBookshelves, setReads});
     }, [id]);
 
+    const refreshBook = useCallback(() => {
+        if (id) dispatch(getBookById({id, silent: true}));
+    }, [id, dispatch]);
+
     useEffect(() => {
         if (!id) return;
         dispatch(getBookById({id}));
@@ -50,7 +54,7 @@ export const Book = () => {
         );
     }
 
-    if (!book) return <NoBookFound />;
+    if (!book || !id) return <NoBookFound />;
 
     return (
         <S.LayoutContainer>
@@ -108,7 +112,12 @@ export const Book = () => {
                         )}
                     </BaseContainer>
 
-                    <BookReviews />
+                    <BookReviews
+                        apiBookId={id}
+                        averageRating={book.averageRating}
+                        reviewCount={book.reviewCount}
+                        onReviewsChanged={refreshBook}
+                    />
                 </FlexContainer>
 
                 <BaseContainer $gridColumn="span 4 / span 4" $lgGridColumn="unset">

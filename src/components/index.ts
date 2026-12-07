@@ -15,3 +15,4 @@ export * from './Modal/Modal';
 export * from './ToggleSwitch/index';
 export * from './ToggleSwitch/ToggleSwitch';
 export * from './RatingStars/index';
+export * from './RatingInput/index';

@@ -10,18 +10,40 @@ export const BOOK_REVIEWS_TEXTS = {
     HELPFUL: (count: number) => `Helpful (${count})`,
     REPLY: 'Reply',
     LOAD_MORE_REVIEWS: 'Load more reviews',
+    NO_REVIEWS_YET: 'No reviews yet',
+    TOTAL_REVIEWS: (count: number) => `${count} ${count === 1 ? 'review' : 'reviews'}`,
 };
 
-export const YOUR_REVIEW = {
-    ratingLabel: 'You rated it 5 stars',
-    writtenOn: 'Written on Oct 24, 2025',
-    heading: 'An absolute masterpiece of hard science fiction.',
-    body: '"I haven\'t felt this much wonder reading a book in years. The technical details are fascinating but the heart of the story—the connection between the characters—is what truly stays with you. Weir has outdone himself."',
+export const MY_REVIEW_TEXTS = {
+    WRITE_TITLE: 'Write a review',
+    EDIT_TITLE: 'Edit your review',
+    RATING_LABEL: 'Your rating',
+    REVIEW_LABEL: 'Your review (optional)',
+    REVIEW_PLACEHOLDER: 'What did you think of this book?',
+    CHAR_COUNT: (count: number, max: number) => `${count}/${max}`,
+    SUBMIT_CREATE: 'Post review',
+    SUBMIT_EDIT: 'Save changes',
+    SAVING: 'Saving...',
+    CANCEL: 'Cancel',
+    RATED: (rating: number) => `You rated it ${rating} ${rating === 1 ? 'star' : 'stars'}`,
+    WRITTEN_ON: (date: string) => `Written on ${date}`,
+    EDITED_ON: (date: string) => `Edited on ${date}`,
+    DELETE_CONFIRM: 'Delete your review? Its likes and comments will be deleted too.',
+    DELETE_CONFIRM_YES: 'Yes, delete',
+    DELETING: 'Deleting...',
+    ALREADY_REVIEWED_INFO: 'You have already reviewed this book. You can edit your review here.',
 };
 
-export const GLOBAL_RATING_SUMMARY = {
-    score: '4.7',
-    totalReviews: '12,482 total reviews',
+export const REVIEW_LIMITS = {
+    MIN_RATING: 1,
+    MAX_RATING: 5,
+    REVIEW_MAX_LENGTH: 5000,
+};
+
+export const REVIEW_FORM_ERRORS = {
+    RATING_REQUIRED: 'Choose a rating from 1 to 5 stars',
+    RATING_STEP: 'Rating must be between 1 and 5 in steps of 0.5',
+    REVIEW_MAX_LENGTH: `Your review can have at most ${REVIEW_LIMITS.REVIEW_MAX_LENGTH} characters`,
 };
 
 export const AVATAR_URL =

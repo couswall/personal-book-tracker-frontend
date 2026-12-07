@@ -15,4 +15,11 @@ export const urlWeb = {
     removeBookFromBookshelf: 'bookshelfBook/:bookshelfBookId',
     updateReadingProgress: 'bookshelfBook/updateReadingProgress',
     getDashboard: 'dashboard',
+    createReview: 'review',
+    getBookReviews: 'review/book/:apiBookId',
+    getMyReview: 'review/book/:apiBookId/mine',
+    review: 'review/:id',
+    reviewLike: 'review/:id/like',
+    reviewComments: 'review/:id/comments',
+    reviewComment: 'review/:id/comments/:commentId',
 };

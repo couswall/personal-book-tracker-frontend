@@ -48,6 +48,20 @@ export const YourReviewAvatar = styled.div<{$bgImage?: string}>`
     flex-shrink: 0;
 `;
 
+export const AvatarInitials = styled.div`
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: ${({theme}) => theme.colors.primaryColor};
+    background-color: ${({theme}) => theme.colors.primaryColor}26;
+    border: 2px solid ${({theme}) => theme.colors.primaryColor};
+`;
+
 export const ReviewTitleText = styled.h4`
     color: ${({theme}) => theme.colors.text.theme};
     font-weight: bold;

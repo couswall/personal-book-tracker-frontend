@@ -1,47 +1,62 @@
-import {BaseContainer, FlexContainer, Text, TitleH5} from '@components/index';
+import {BaseContainer, FlexContainer, LoadingSpinner, TitleH5} from '@components/index';
 import * as S from '@pages/Book/components/BookReviews/bookReviews.styled';
-import {
-    AVATAR_URL,
-    BOOK_REVIEWS_TEXTS,
-    YOUR_REVIEW,
-} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {MY_REVIEW_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {useMyReview} from '@pages/Book/components/BookReviews/useMyReview';
+import {ReviewForm} from '@pages/Book/components/BookReviews/ReviewForm';
+import {MyReviewView} from '@pages/Book/components/BookReviews/MyReviewView';
+import {IYourReviewProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const YourReview = () => (
-    <BaseContainer as="section">
-        <S.YourReviewCard>
-            <S.YourReviewBadge>{BOOK_REVIEWS_TEXTS.YOUR_REVIEW_BADGE}</S.YourReviewBadge>
-            <FlexContainer
-                $alignItems="center"
-                $gap="1rem"
-                $marginBottom="1.5rem"
-                $backgroundColor="inherit"
-            >
-                <S.YourReviewAvatar $bgImage={AVATAR_URL} />
-                <div>
-                    <S.ReviewTitleText>{YOUR_REVIEW.ratingLabel}</S.ReviewTitleText>
-                    <S.ReviewDateText>{YOUR_REVIEW.writtenOn}</S.ReviewDateText>
-                </div>
+export const YourReview = ({apiBookId, onReviewChanged}: IYourReviewProps) => {
+    const {
+        review,
+        isLoading,
+        isEditing,
+        isSaving,
+        isDeleting,
+        error,
+        info,
+        save,
+        remove,
+        startEditing,
+        cancelEditing,
+    } = useMyReview({apiBookId, onReviewChanged});
+
+    if (isLoading) {
+        return (
+            <FlexContainer as="section" $justifyContent="center">
+                <LoadingSpinner $width="32px" />
             </FlexContainer>
-            <BaseContainer $backgroundColor="inherit">
-                <TitleH5 $marginBottom="0.5rem">{YOUR_REVIEW.heading}</TitleH5>
-                <Text $fontStyle="italic" $opacity="0.8" $lineHeight="1.625">
-                    {YOUR_REVIEW.body}
-                </Text>
-            </BaseContainer>
-            <FlexContainer
-                $alignItems="center"
-                $gap="1rem"
-                $paddingTop="1.5rem"
-                $borderTop="1px solid"
-                $backgroundColor="inherit"
-            >
-                <S.ReviewActionBtn>
-                    <i className="fa-solid fa-pen"></i> {BOOK_REVIEWS_TEXTS.EDIT}
-                </S.ReviewActionBtn>
-                <S.ReviewActionBtn $danger>
-                    <i className="fa-solid fa-trash"></i> {BOOK_REVIEWS_TEXTS.DELETE}
-                </S.ReviewActionBtn>
-            </FlexContainer>
-        </S.YourReviewCard>
-    </BaseContainer>
-);
+        );
+    }
+
+    return (
+        <BaseContainer as="section">
+            <S.YourReviewCard>
+                {review && !isEditing ? (
+                    <MyReviewView
+                        review={review}
+                        isDeleting={isDeleting}
+                        error={error}
+                        onEdit={startEditing}
+                        onDelete={remove}
+                    />
+                ) : (
+                    <>
+                        <TitleH5 $marginBottom="1rem">
+                            {review ? MY_REVIEW_TEXTS.EDIT_TITLE : MY_REVIEW_TEXTS.WRITE_TITLE}
+                        </TitleH5>
+                        <ReviewForm
+                            key={review?.id ?? 'new'}
+                            initialReview={review}
+                            isSaving={isSaving}
+                            error={error}
+                            info={info}
+                            onSubmit={save}
+                            onCancel={review ? cancelEditing : undefined}
+                        />
+                    </>
+                )}
+            </S.YourReviewCard>
+        </BaseContainer>
+    );
+};

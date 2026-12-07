@@ -7,4 +7,5 @@ export const GENERAL_ERROR_MSGS = {
 
 export const API_ERROR_MSGS = {
     INVALID_OR_EXPIRED_TOKEN: 'Invalid or expired token',
+    ALREADY_REVIEWED: 'You have already reviewed this book',
 };
