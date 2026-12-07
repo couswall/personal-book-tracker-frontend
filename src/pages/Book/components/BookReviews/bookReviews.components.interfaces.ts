@@ -1,4 +1,7 @@
-import {IReviewListItem} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+import {
+    IReviewChanges,
+    IReviewListItem,
+} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 
 export interface IGlobalRatingProps {
@@ -37,7 +40,7 @@ export interface IMyReviewViewProps {
 
 export interface IUseReviewLikeParams {
     review: IReviewListItem;
-    onReviewChange: (reviewId: number, changes: Partial<IReviewListItem>) => void;
+    onReviewChange: (reviewId: number, changes: IReviewChanges) => void;
     onReviewNotFound: (reviewId: number) => void;
 }
 
@@ -50,6 +53,6 @@ export interface ICommunityReviewsProps {
     error: string | null;
     hasMore: boolean;
     onLoadMore: () => void;
-    onReviewChange: (reviewId: number, changes: Partial<IReviewListItem>) => void;
+    onReviewChange: (reviewId: number, changes: IReviewChanges) => void;
     onReviewNotFound: (reviewId: number) => void;
 }

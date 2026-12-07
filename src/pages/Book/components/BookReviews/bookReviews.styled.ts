@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
 export * from '@pages/Book/components/BookReviews/reviewCard.styled';
+export * from '@pages/Book/components/BookReviews/reviewComments.styled';
 
 /* ── Your Review ── */
 

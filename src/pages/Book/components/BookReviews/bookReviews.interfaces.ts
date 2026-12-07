@@ -69,3 +69,7 @@ export interface IUpdateReviewBody {
     rating?: number;
     review?: string | null;
 }
+
+export type IReviewChanges =
+    | Partial<IReviewListItem>
+    | ((review: IReviewListItem) => Partial<IReviewListItem>);

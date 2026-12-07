@@ -4,6 +4,7 @@ import * as S from '@pages/Book/components/BookReviews/bookReviews.styled';
 import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
 import {formatReviewDate, getInitials} from '@pages/Book/components/BookReviews/bookReviews.utils';
 import {useReviewLike} from '@pages/Book/components/BookReviews/useReviewLike';
+import {ReviewComments} from '@pages/Book/components/BookReviews/ReviewComments';
 import {IReviewCardProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
 export const ReviewCard = ({review, onReviewChange, onReviewNotFound}: IReviewCardProps) => {
@@ -83,6 +84,14 @@ export const ReviewCard = ({review, onReviewChange, onReviewNotFound}: IReviewCa
                     {BOOK_REVIEWS_TEXTS.COMMENTS(review.commentCount)}
                 </S.InteractionBtn>
             </FlexContainer>
+
+            {isCommentsOpen && (
+                <ReviewComments
+                    reviewId={review.id}
+                    onReviewChange={onReviewChange}
+                    onReviewNotFound={onReviewNotFound}
+                />
+            )}
         </S.ReviewCard>
     );
 };

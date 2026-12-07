@@ -1,6 +1,5 @@
 import {useEffect, useState} from 'react';
-import {ApiError, isApiErrorWithStatus} from '@api/apiError';
-import {API_ERROR_MSGS} from '@constants/errorMessages';
+import {isApiErrorWithStatus} from '@api/apiError';
 import {
     createReview,
     deleteReview,
@@ -11,12 +10,11 @@ import {IReviewListItem} from '@pages/Book/components/BookReviews/bookReviews.in
 import {IUseMyReviewParams} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 import {MY_REVIEW_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
-import {getErrorMessage, toReviewText} from '@pages/Book/components/BookReviews/bookReviews.utils';
-
-const isAlreadyReviewedError = (error: unknown) =>
-    error instanceof ApiError &&
-    error.status === 400 &&
-    error.message === API_ERROR_MSGS.ALREADY_REVIEWED;
+import {
+    getErrorMessage,
+    isAlreadyReviewedError,
+    toReviewText,
+} from '@pages/Book/components/BookReviews/bookReviews.utils';
 
 export const useMyReview = ({apiBookId, onReviewChanged}: IUseMyReviewParams) => {
     const [review, setReview] = useState<IReviewListItem | null>(null);

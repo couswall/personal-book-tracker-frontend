@@ -1,13 +1,14 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {getBookReviews} from '@pages/Book/components/BookReviews/bookReviews.api';
-import {IReviewListItem} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+import {
+    IReviewChanges,
+    IReviewListItem,
+} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {REVIEWS_PAGE_LIMIT} from '@pages/Book/components/BookReviews/bookReviews.constants';
-import {getErrorMessage} from '@pages/Book/components/BookReviews/bookReviews.utils';
-
-const appendUnique = (current: IReviewListItem[], incoming: IReviewListItem[]) => {
-    const knownIds = new Set(current.map((review) => review.id));
-    return [...current, ...incoming.filter((review) => !knownIds.has(review.id))];
-};
+import {
+    appendUniqueById,
+    getErrorMessage,
+} from '@pages/Book/components/BookReviews/bookReviews.utils';
 
 export const useBookReviews = (apiBookId: string) => {
     const [reviews, setReviews] = useState<IReviewListItem[]>([]);
@@ -30,7 +31,7 @@ export const useBookReviews = (apiBookId: string) => {
                 });
                 if (!isLatest()) return;
                 setReviews((current) =>
-                    pageToLoad === 1 ? result.items : appendUnique(current, result.items)
+                    pageToLoad === 1 ? result.items : appendUniqueById(current, result.items)
                 );
                 setPage(pageToLoad);
                 setTotal(result.total);
@@ -62,9 +63,13 @@ export const useBookReviews = (apiBookId: string) => {
         loadPage(page + 1);
     };
 
-    const patchReview = useCallback((reviewId: number, changes: Partial<IReviewListItem>) => {
+    const patchReview = useCallback((reviewId: number, changes: IReviewChanges) => {
         setReviews((current) =>
-            current.map((review) => (review.id === reviewId ? {...review, ...changes} : review))
+            current.map((review) => {
+                if (review.id !== reviewId) return review;
+                const updates = typeof changes === 'function' ? changes(review) : changes;
+                return {...review, ...updates};
+            })
         );
     }, []);
 

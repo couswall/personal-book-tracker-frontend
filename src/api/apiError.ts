@@ -10,3 +10,6 @@ export class ApiError extends Error {
 
 export const isApiErrorWithStatus = (error: unknown, status: number): boolean =>
     error instanceof ApiError && error.status === status;
+
+export const isApiErrorWithMessage = (error: unknown, status: number, message: string): boolean =>
+    error instanceof ApiError && error.status === status && error.message === message;
