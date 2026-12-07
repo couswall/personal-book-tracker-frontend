@@ -12,7 +12,6 @@ import {
 
 export const useBookReviews = (apiBookId: string) => {
     const [reviews, setReviews] = useState<IReviewListItem[]>([]);
-    const [page, setPage] = useState(0);
     const [total, setTotal] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -20,7 +19,7 @@ export const useBookReviews = (apiBookId: string) => {
     const latestRequestRef = useRef(0);
 
     const loadPage = useCallback(
-        async (pageToLoad: number) => {
+        async (pageToLoad: number, append: boolean) => {
             const requestId = ++latestRequestRef.current;
             const isLatest = () => requestId === latestRequestRef.current;
             setError(null);
@@ -31,9 +30,8 @@ export const useBookReviews = (apiBookId: string) => {
                 });
                 if (!isLatest()) return;
                 setReviews((current) =>
-                    pageToLoad === 1 ? result.items : appendUniqueById(current, result.items)
+                    append ? appendUniqueById(current, result.items) : result.items
                 );
-                setPage(pageToLoad);
                 setTotal(result.total);
             } catch (loadError) {
                 if (isLatest()) setError(getErrorMessage(loadError));
@@ -50,17 +48,16 @@ export const useBookReviews = (apiBookId: string) => {
     useEffect(() => {
         setIsLoading(true);
         setReviews([]);
-        setPage(0);
         setTotal(0);
-        loadPage(1);
+        loadPage(1, false);
     }, [loadPage]);
 
-    const refresh = useCallback(() => loadPage(1), [loadPage]);
+    const refresh = useCallback(() => loadPage(1, false), [loadPage]);
 
     const loadMore = () => {
         if (isLoadingMore) return;
         setIsLoadingMore(true);
-        loadPage(page + 1);
+        loadPage(Math.floor(reviews.length / REVIEWS_PAGE_LIMIT) + 1, true);
     };
 
     const patchReview = useCallback((reviewId: number, changes: IReviewChanges) => {
@@ -75,6 +72,7 @@ export const useBookReviews = (apiBookId: string) => {
 
     const removeReview = useCallback((reviewId: number) => {
         setReviews((current) => current.filter((review) => review.id !== reviewId));
+        setTotal((current) => Math.max(current - 1, 0));
     }, []);
 
     return {
@@ -82,7 +80,7 @@ export const useBookReviews = (apiBookId: string) => {
         isLoading,
         isLoadingMore,
         error,
-        hasMore: page > 0 && page < Math.ceil(total / REVIEWS_PAGE_LIMIT),
+        hasMore: reviews.length < total,
         loadMore,
         refresh,
         patchReview,

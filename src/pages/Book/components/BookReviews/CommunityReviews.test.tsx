@@ -1,5 +1,5 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {screen, waitFor} from '@testing-library/react';
+import {screen, waitFor, within} from '@testing-library/react';
 import {ApiError} from '@api/apiError';
 import * as reviewsApi from '@pages/Book/components/BookReviews/bookReviews.api';
 import {
@@ -76,6 +76,40 @@ describe('CommunityReviews', () => {
         expect(await screen.findByText('Review 11')).toBeInTheDocument();
         expect(screen.getAllByText('Review 10')).toHaveLength(1);
         expect(screen.getAllByRole('article')).toHaveLength(11);
+    });
+
+    it('loads more reviews from the right page after a card is removed', async () => {
+        api.getBookReviews.mockResolvedValueOnce(makePage(makeReviews(1, 10), 12));
+        api.likeReview.mockRejectedValue(new ApiError('Review not found', 404));
+        const {user} = renderBookReviews();
+
+        await screen.findByText('Review 1');
+        const [firstCard] = screen.getAllByRole('article');
+        await user.click(
+            within(firstCard).getByRole('button', {name: BOOK_REVIEWS_TEXTS.LIKE_REVIEW})
+        );
+        await waitFor(() => expect(screen.queryByText('Review 1')).not.toBeInTheDocument());
+
+        api.getBookReviews.mockResolvedValueOnce(makePage(makeReviews(2, 11), 11));
+        await user.click(screen.getByRole('button', {name: BOOK_REVIEWS_TEXTS.LOAD_MORE_REVIEWS}));
+
+        expect(await screen.findByText('Review 11')).toBeInTheDocument();
+        expect(api.getBookReviews).toHaveBeenLastCalledWith(API_BOOK_ID, {
+            page: 1,
+            limit: REVIEWS_PAGE_LIMIT,
+        });
+        expect(screen.getAllByRole('article')).toHaveLength(10);
+
+        api.getBookReviews.mockResolvedValueOnce(makePage(makeReviews(12, 12), 11, 2));
+        await user.click(screen.getByRole('button', {name: BOOK_REVIEWS_TEXTS.LOAD_MORE_REVIEWS}));
+
+        expect(await screen.findByText('Review 12')).toBeInTheDocument();
+        expect(api.getBookReviews).toHaveBeenLastCalledWith(API_BOOK_ID, {
+            page: 2,
+            limit: REVIEWS_PAGE_LIMIT,
+        });
+        expect(screen.getAllByRole('article')).toHaveLength(11);
+        expect(loadMoreButton()).not.toBeInTheDocument();
     });
 
     it('shows a message when nobody has reviewed the book', async () => {
