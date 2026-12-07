@@ -7,8 +7,11 @@ export const BOOK_REVIEWS_TEXTS = {
     SORT_BY: 'Sort by:',
     MOST_HELPFUL: 'Most Helpful',
     VERIFIED_PURCHASE: 'Verified Purchase',
-    HELPFUL: (count: number) => `Helpful (${count})`,
-    REPLY: 'Reply',
+    LIKE_REVIEW: 'Like this review',
+    UNLIKE_REVIEW: 'Unlike this review',
+    COMMENTS: (count: number) => `Comments (${count})`,
+    NO_COMMUNITY_REVIEWS: 'No one has reviewed this book yet. Be the first!',
+    LOADING_MORE: 'Loading...',
     LOAD_MORE_REVIEWS: 'Load more reviews',
     NO_REVIEWS_YET: 'No reviews yet',
     TOTAL_REVIEWS: (count: number) => `${count} ${count === 1 ? 'review' : 'reviews'}`,
@@ -46,9 +49,6 @@ export const REVIEW_FORM_ERRORS = {
     REVIEW_MAX_LENGTH: `Your review can have at most ${REVIEW_LIMITS.REVIEW_MAX_LENGTH} characters`,
 };
 
-export const AVATAR_URL =
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBSSXSJ8MaJ1EsShAO28sa_EwbtiqSO-7L-elfvDMA8OflYJhlNQgqfXxgFrakihXCwa5bFmOPKgMvNo7CGen3SjnPce8WtGnftBbys8ttD7FMyBioSVU29kYT_n0Eyhnmhnndzk1t9lsW0Odn6xfospEUKgJnMR0pDN4qujQboRtmMVVL0ycy0gnOjSCuft81_a4V08tH_UM9vzKJ-7bNiVB-c2jOTFK31jXSeZtHldX1bZojCzxo-UnHk81VC-HDaxBubc6TQDlA';
-
 export const RATING_BARS = [
     {label: '5 Stars', percentage: 78, opacity: 1},
     {label: '4 Stars', percentage: 15, opacity: 0.7},
@@ -57,23 +57,4 @@ export const RATING_BARS = [
     {label: '1 Stars', percentage: 1, opacity: 0.1, white: true},
 ];
 
-export const COMMUNITY_REVIEWS = [
-    {
-        name: 'Sarah Jenkins',
-        date: 'September 12, 2025',
-        verified: true,
-        stars: 5,
-        heading: 'A Masterpiece of Hard Sci-Fi',
-        body: "Absolutely phenomenal. Andy Weir does it again. The scientific accuracy paired with such an emotional core was just perfect. The friendship that develops in this book is one of my favorites in all of literature. I couldn't put it down!",
-        helpful: 24,
-    },
-    {
-        name: 'Alex Rivera',
-        date: 'August 28, 2025',
-        verified: false,
-        stars: 4,
-        heading: 'Great follow-up to The Martian',
-        body: "A bit slower than The Martian at the start, but once it picks up, it's impossible to put down. Ryland is a great protagonist, though he felt a bit familiar at times. The mystery of the mission was executed brilliantly. High stakes and high intelligence!",
-        helpful: 8,
-    },
-];
+export const REVIEWS_PAGE_LIMIT = 10;

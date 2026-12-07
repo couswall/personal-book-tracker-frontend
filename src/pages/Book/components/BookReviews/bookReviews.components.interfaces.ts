@@ -34,3 +34,22 @@ export interface IMyReviewViewProps {
     onEdit: () => void;
     onDelete: () => Promise<void>;
 }
+
+export interface IUseReviewLikeParams {
+    review: IReviewListItem;
+    onReviewChange: (reviewId: number, changes: Partial<IReviewListItem>) => void;
+    onReviewNotFound: (reviewId: number) => void;
+}
+
+export type IReviewCardProps = IUseReviewLikeParams;
+
+export interface ICommunityReviewsProps {
+    reviews: IReviewListItem[];
+    isLoading: boolean;
+    isLoadingMore: boolean;
+    error: string | null;
+    hasMore: boolean;
+    onLoadMore: () => void;
+    onReviewChange: (reviewId: number, changes: Partial<IReviewListItem>) => void;
+    onReviewNotFound: (reviewId: number) => void;
+}

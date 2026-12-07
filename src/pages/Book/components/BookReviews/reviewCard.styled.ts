@@ -34,18 +34,22 @@ export const VerifiedBadge = styled.span`
     border: 1px solid ${({theme}) => theme.colors.secondaryColor}33;
 `;
 
-export const InteractionBtn = styled.button`
+export const InteractionBtn = styled.button<{$active?: boolean}>`
     display: flex;
     font-family: inherit;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.875rem;
     font-weight: bold;
-    color: ${({theme}) => theme.colors.text.light};
+    color: ${({$active, theme}) => ($active ? theme.colors.primaryColor : theme.colors.text.light)};
     background: none;
     border: none;
     cursor: pointer;
     transition: color 0.2s;
+
+    &:disabled {
+        cursor: wait;
+    }
 
     &:hover {
         color: ${({theme}) => theme.colors.text.theme};
