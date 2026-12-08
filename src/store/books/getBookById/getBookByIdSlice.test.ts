@@ -32,6 +32,15 @@ describe('getBookByIdSlice extraReducers', () => {
         expect(state.error).toBeUndefined();
     });
 
+    it('keeps loading false on a silent pending', () => {
+        const state = getBookByIdSlice.reducer(
+            getInitialState(),
+            getBookById.pending('reqId', {id: '1', silent: true})
+        );
+
+        expect(state.loading).toBe(false);
+    });
+
     it('stores the book on fulfilled', () => {
         const state = getBookByIdSlice.reducer(
             getInitialState(),

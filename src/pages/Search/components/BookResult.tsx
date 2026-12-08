@@ -42,14 +42,19 @@ export const BookResult: React.FC<IBookResultProps> = ({book}) => {
                         $textOverflow="ellipsis"
                     >{`${NAVBAR.BY} ${book.authors.join(',')}`}</Paragraph>
                 )}
-                {book.averageRating !== undefined && (
+                {book.reviewCount === 0 && (
+                    <Paragraph variant="muted" size="xs">
+                        {BOOK_RESULT_TEXTS.NO_REVIEWS_YET}
+                    </Paragraph>
+                )}
+                {book.averageRating !== undefined && !!book.reviewCount && (
                     <FlexContainer $gap="0.5rem" $alignItems="center" $backgroundColor="inherit">
                         <RatingStars rating={book.averageRating} size="0.875rem" />
                         <Paragraph variant="muted" size="xs">
                             {book.averageRating.toFixed(1)}
                         </Paragraph>
                         <Paragraph variant="muted" size="xs">
-                            ({book.reviewCount ?? 0})
+                            ({book.reviewCount})
                         </Paragraph>
                     </FlexContainer>
                 )}

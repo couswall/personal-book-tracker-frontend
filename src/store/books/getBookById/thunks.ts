@@ -3,11 +3,11 @@ import {createPrivateClient} from '@api/httpClient';
 import {urlWeb} from '@constants/apiEndpoints';
 import {GENERAL_ERROR_MSGS} from '@constants/errorMessages';
 import {IApiResponse} from '@api/api.interfaces';
-import {IBook} from '@store/books/getBookById/interfaces';
+import {IBook, IGetBookByIdParams} from '@store/books/getBookById/interfaces';
 
 export const getBookById = createAsyncThunk(
     'getBookById/fetch',
-    async ({id}: {id: string}, thunkAPI) => {
+    async ({id}: IGetBookByIdParams, thunkAPI) => {
         try {
             const client = createPrivateClient();
             const endpoint = urlWeb.getBookById.replace(':id', id);

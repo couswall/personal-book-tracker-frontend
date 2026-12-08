@@ -2,124 +2,67 @@ import {
     BaseContainer,
     Button,
     FlexContainer,
-    Icon,
-    RatingStars,
+    LoadingSpinner,
     Text,
     TitleH4,
-    TitleH5,
 } from '@components/index';
-import * as S from '@pages/Book/components/BookReviews/bookReviews.styled';
-import {
-    AVATAR_URL,
-    BOOK_REVIEWS_TEXTS,
-    COMMUNITY_REVIEWS,
-} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {ReviewCard} from '@pages/Book/components/BookReviews/ReviewCard';
+import {ICommunityReviewsProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const CommunityReviews = () => (
+export const CommunityReviews = ({
+    reviews,
+    isLoading,
+    isLoadingMore,
+    error,
+    hasMore,
+    onLoadMore,
+    onReviewChange,
+    onReviewNotFound,
+}: ICommunityReviewsProps) => (
     <BaseContainer as="section">
-        <FlexContainer
-            $alignItems="center"
-            $justifyContent="space-between"
-            $marginBottom="2rem"
-            $flexWrap="wrap"
-            $gap="1rem"
-        >
-            <TitleH4>{BOOK_REVIEWS_TEXTS.COMMUNITY_REVIEWS_TITLE}</TitleH4>
-            <FlexContainer $alignItems="center" $gap="0.75rem">
-                <Text size="sm" variant="muted">
-                    {BOOK_REVIEWS_TEXTS.SORT_BY}
-                </Text>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    rightIcon={<Icon className="fa-solid fa-chevron-down" $fontColor="inherit" />}
-                >
-                    {BOOK_REVIEWS_TEXTS.MOST_HELPFUL}
-                </Button>
+        <TitleH4 $marginBottom="2rem">{BOOK_REVIEWS_TEXTS.COMMUNITY_REVIEWS_TITLE}</TitleH4>
+
+        {isLoading ? (
+            <FlexContainer $justifyContent="center">
+                <LoadingSpinner $width="32px" />
             </FlexContainer>
-        </FlexContainer>
+        ) : (
+            <>
+                {reviews.length === 0 && !error && (
+                    <Text variant="muted">{BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS}</Text>
+                )}
 
-        <FlexContainer $flexDirection="column" $gap="1.5rem" $backgroundColor="inherit">
-            {COMMUNITY_REVIEWS.map((review) => (
-                <S.ReviewCard key={review.name}>
-                    <FlexContainer
-                        $flexDirection="column"
-                        $gap="1.5rem"
-                        $marginBottom="1.5rem"
-                        $backgroundColor="inherit"
-                    >
-                        <FlexContainer
-                            $alignItems="center"
-                            $justifyContent="space-between"
-                            $backgroundColor="inherit"
-                            $flexWrap="wrap"
-                            $gap="0.75rem"
-                        >
-                            <FlexContainer
-                                $alignItems="center"
-                                $gap="1rem"
-                                $backgroundColor="inherit"
-                            >
-                                <S.YourReviewAvatar $bgImage={AVATAR_URL} />
-                                <BaseContainer $backgroundColor="inherit">
-                                    <FlexContainer
-                                        $alignItems="center"
-                                        $gap="0.5rem"
-                                        $backgroundColor="inherit"
-                                    >
-                                        <Text weight="bold">{review.name}</Text>
-                                        {review.verified && (
-                                            <S.VerifiedBadge>
-                                                <i className="fa-solid fa-certificate"></i>{' '}
-                                                {BOOK_REVIEWS_TEXTS.VERIFIED_PURCHASE}
-                                            </S.VerifiedBadge>
-                                        )}
-                                    </FlexContainer>
-                                    <S.ReviewDateText>{review.date}</S.ReviewDateText>
-                                </BaseContainer>
-                            </FlexContainer>
-                            <RatingStars rating={review.stars} />
-                        </FlexContainer>
-                    </FlexContainer>
-                    <BaseContainer $backgroundColor="inherit">
-                        <TitleH5 $marginBottom="0.5rem">{review.heading}</TitleH5>
-                        <Text $opacity="0.8" $lineHeight="1.625">
-                            {review.body}
-                        </Text>
-                    </BaseContainer>
-                    <FlexContainer
-                        $alignItems="center"
-                        $justifyContent="space-between"
-                        $backgroundColor="inherit"
-                        $paddingTop="1rem"
-                        $marginTop="1rem"
-                        $borderTop="1px solid"
-                    >
-                        <FlexContainer
-                            $alignItems="center"
-                            $gap="1.5rem"
-                            $backgroundColor="inherit"
-                        >
-                            <S.InteractionBtn className="helpful">
-                                <S.HelpfulIconWrapper>
-                                    <i className="fa-solid fa-thumbs-up"></i>
-                                </S.HelpfulIconWrapper>
-                                {BOOK_REVIEWS_TEXTS.HELPFUL(review.helpful)}
-                            </S.InteractionBtn>
-                            <S.InteractionBtn>
-                                <i className="fa-regular fa-comment"></i> {BOOK_REVIEWS_TEXTS.REPLY}
-                            </S.InteractionBtn>
-                        </FlexContainer>
-                        <S.MoreOptionsBtn>
-                            <i className="fa-solid fa-ellipsis"></i>
-                        </S.MoreOptionsBtn>
-                    </FlexContainer>
-                </S.ReviewCard>
-            ))}
-        </FlexContainer>
+                <FlexContainer $flexDirection="column" $gap="1.5rem" $backgroundColor="inherit">
+                    {reviews.map((review) => (
+                        <ReviewCard
+                            key={review.id}
+                            review={review}
+                            onReviewChange={onReviewChange}
+                            onReviewNotFound={onReviewNotFound}
+                        />
+                    ))}
+                </FlexContainer>
 
-        <Button variant="ghost" $marginTop="2rem" $width="100%">
-            {BOOK_REVIEWS_TEXTS.LOAD_MORE_REVIEWS}
-        </Button>
+                {error && (
+                    <Text variant="error" size="sm" role="alert" $marginTop="1rem">
+                        {error}
+                    </Text>
+                )}
+
+                {hasMore && (
+                    <Button
+                        variant="ghost"
+                        $marginTop="2rem"
+                        $width="100%"
+                        loading={isLoadingMore}
+                        loadingText={BOOK_REVIEWS_TEXTS.LOADING_MORE}
+                        onClick={onLoadMore}
+                    >
+                        {BOOK_REVIEWS_TEXTS.LOAD_MORE_REVIEWS}
+                    </Button>
+                )}
+            </>
+        )}
     </BaseContainer>
 );

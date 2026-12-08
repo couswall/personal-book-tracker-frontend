@@ -17,6 +17,11 @@ export interface IHttpClient {
         body?: unknown,
         config?: IHttpRequestConfig<P>
     ): Promise<T>;
+    patch<T, P extends object = Record<string, unknown>>(
+        url: string,
+        body?: unknown,
+        config?: IHttpRequestConfig<P>
+    ): Promise<T>;
     delete<T, P extends object = Record<string, unknown>>(
         url: string,
         config?: IHttpRequestConfig<P>

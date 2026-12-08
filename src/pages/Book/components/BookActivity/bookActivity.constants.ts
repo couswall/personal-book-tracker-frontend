@@ -5,6 +5,4 @@ export const BOOK_ACTIVITY_TEXTS = {
     UPDATE_PROGRESS: 'Update progress',
     TRACK_PROGRESS: 'Track your reading progress',
     PROGRESS_DONE: (percentage: number) => `You are ${percentage}% done`,
-    YOUR_RATING: 'Your Rating',
-    EDIT_RATING: 'Edit rating',
 };

@@ -14,6 +14,11 @@ export interface IBook {
     deletedAt: Date | null;
 }
 
+export interface IGetBookByIdParams {
+    id: string;
+    silent?: boolean;
+}
+
 export interface IGetBookByIdInitialState {
     book: IBook | null;
     loading: boolean;

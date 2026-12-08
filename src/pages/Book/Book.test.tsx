@@ -14,6 +14,7 @@ import {apiUrl, urlWeb} from '@constants/apiEndpoints';
 import {BOOK_TEXTS} from '@pages/Book/book.constants';
 import {BOOK_TOP_SECTION_TEXTS} from '@pages/Book/components/BookTopSection/bookTopSection.constants';
 import {NOT_FOUND_TITLE} from '@pages/Book/components/book.components.constants';
+import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
 
 const userId = 7;
 const bookId = '1';
@@ -90,6 +91,29 @@ describe('Book', () => {
         expect(screen.getByText(bookDescription)).toBeInTheDocument();
         expect(
             screen.getByRole('button', {name: BOOK_TOP_SECTION_TEXTS.ADD_TO_BOOKSHELF})
+        ).toBeInTheDocument();
+    }, 15000);
+
+    it('shows the rating summary from the book', async () => {
+        mockGetBookById(200);
+        mockGetBookshelvesWithStatus([]);
+
+        renderBookPage();
+
+        expect(
+            await screen.findByText(BOOK_REVIEWS_TEXTS.TOTAL_REVIEWS(900), {}, {timeout: 10000})
+        ).toBeInTheDocument();
+        expect(screen.getAllByText('4.8')).toHaveLength(2);
+    }, 15000);
+
+    it('shows "No reviews yet" when the book has no reviews', async () => {
+        mockGetBookById(200, {...book, averageRating: 0, reviewCount: 0});
+        mockGetBookshelvesWithStatus([]);
+
+        renderBookPage();
+
+        expect(
+            await screen.findByText(BOOK_REVIEWS_TEXTS.NO_REVIEWS_YET, {}, {timeout: 10000})
         ).toBeInTheDocument();
     }, 15000);
 
