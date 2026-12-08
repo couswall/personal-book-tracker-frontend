@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-import {isApiErrorWithStatus} from '@api/apiError';
 import {
     createReview,
     deleteReview,
@@ -13,6 +12,7 @@ import {MY_REVIEW_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.co
 import {
     getErrorMessage,
     isAlreadyReviewedError,
+    isNotFoundError,
     toReviewText,
 } from '@pages/Book/components/BookReviews/bookReviews.utils';
 
@@ -77,7 +77,7 @@ export const useMyReview = ({apiBookId, onReviewChanged}: IUseMyReviewParams) =>
         } catch (saveError) {
             if (!review && isAlreadyReviewedError(saveError)) {
                 await switchToExistingReview();
-            } else if (review && isApiErrorWithStatus(saveError, 404)) {
+            } else if (review && isNotFoundError(saveError)) {
                 clearReview();
             } else {
                 setError(getErrorMessage(saveError));
@@ -95,7 +95,7 @@ export const useMyReview = ({apiBookId, onReviewChanged}: IUseMyReviewParams) =>
             await deleteReview(review.id);
             clearReview();
         } catch (deleteError) {
-            if (isApiErrorWithStatus(deleteError, 404)) clearReview();
+            if (isNotFoundError(deleteError)) clearReview();
             else setError(getErrorMessage(deleteError));
         } finally {
             setIsDeleting(false);

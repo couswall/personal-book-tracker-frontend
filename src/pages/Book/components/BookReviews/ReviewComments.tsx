@@ -19,7 +19,7 @@ export const ReviewComments = ({
 
     if (isLoading) {
         return (
-            <S.CommentsPanel>
+            <S.CommentsPanel $flexDirection="column" $gap="1.25rem" $backgroundColor="inherit">
                 <FlexContainer $justifyContent="center" $backgroundColor="inherit">
                     <LoadingSpinner $width="24px" />
                 </FlexContainer>
@@ -28,7 +28,7 @@ export const ReviewComments = ({
     }
 
     return (
-        <S.CommentsPanel>
+        <S.CommentsPanel $flexDirection="column" $gap="1.25rem" $backgroundColor="inherit">
             {comments.length === 0 && !error && (
                 <Text size="sm" variant="muted">
                     {COMMENT_TEXTS.NO_COMMENTS}
@@ -36,7 +36,7 @@ export const ReviewComments = ({
             )}
 
             {comments.length > 0 && (
-                <S.CommentList>
+                <S.CommentList $flexDirection="column" $gap="1.25rem" $backgroundColor="inherit">
                     {comments.map((comment) => (
                         <CommentItem
                             key={comment.id}

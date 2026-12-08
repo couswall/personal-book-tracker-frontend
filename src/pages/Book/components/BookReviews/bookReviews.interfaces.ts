@@ -73,3 +73,8 @@ export interface IUpdateReviewBody {
 export type IReviewChanges =
     | Partial<IReviewListItem>
     | ((review: IReviewListItem) => Partial<IReviewListItem>);
+
+export interface IReviewUpdateHandlers {
+    onReviewChange: (reviewId: number, changes: IReviewChanges) => void;
+    onReviewNotFound: (reviewId: number) => void;
+}

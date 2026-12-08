@@ -1,6 +1,7 @@
+import {UseFormRegisterReturn} from 'react-hook-form';
 import {
-    IReviewChanges,
     IReviewListItem,
+    IReviewUpdateHandlers,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 
@@ -38,21 +39,28 @@ export interface IMyReviewViewProps {
     onDelete: () => Promise<void>;
 }
 
-export interface IUseReviewLikeParams {
+export interface IUseReviewLikeParams extends IReviewUpdateHandlers {
     review: IReviewListItem;
-    onReviewChange: (reviewId: number, changes: IReviewChanges) => void;
-    onReviewNotFound: (reviewId: number) => void;
 }
 
 export type IReviewCardProps = IUseReviewLikeParams;
 
-export interface ICommunityReviewsProps {
+export interface ICommunityReviewsProps extends IReviewUpdateHandlers {
     reviews: IReviewListItem[];
     isLoading: boolean;
     isLoadingMore: boolean;
     error: string | null;
     hasMore: boolean;
     onLoadMore: () => void;
-    onReviewChange: (reviewId: number, changes: IReviewChanges) => void;
-    onReviewNotFound: (reviewId: number) => void;
+}
+
+export interface IReviewTextFieldProps {
+    id: string;
+    label: string;
+    rows: number;
+    placeholder: string;
+    disabled: boolean;
+    errorMessage?: string;
+    charCountText: string;
+    registration: UseFormRegisterReturn;
 }

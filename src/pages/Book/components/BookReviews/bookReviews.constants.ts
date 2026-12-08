@@ -17,6 +17,8 @@ export const BOOK_REVIEWS_TEXTS = {
     TOTAL_REVIEWS: (count: number) => `${count} ${count === 1 ? 'review' : 'reviews'}`,
 };
 
+export const REVIEW_TEXT_ID = 'my-review-text';
+
 export const MY_REVIEW_TEXTS = {
     WRITE_TITLE: 'Write a review',
     EDIT_TITLE: 'Edit your review',

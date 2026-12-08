@@ -16,10 +16,10 @@ import {
 import {
     MY_REVIEW_TEXTS,
     REVIEW_LIMITS,
+    REVIEW_TEXT_ID,
 } from '@pages/Book/components/BookReviews/bookReviews.constants';
 import {IReviewFormProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
-
-const REVIEW_TEXT_ID = 'my-review-text';
+import {ReviewTextField} from '@pages/Book/components/BookReviews/ReviewTextField';
 
 export const ReviewForm = ({
     initialReview,
@@ -74,29 +74,19 @@ export const ReviewForm = ({
                     </Text>
                 )}
             </BaseContainer>
-            <BaseContainer $backgroundColor="inherit">
-                <S.FieldLabel htmlFor={REVIEW_TEXT_ID}>{MY_REVIEW_TEXTS.REVIEW_LABEL}</S.FieldLabel>
-                <S.ReviewTextArea
-                    id={REVIEW_TEXT_ID}
-                    rows={5}
-                    placeholder={MY_REVIEW_TEXTS.REVIEW_PLACEHOLDER}
-                    disabled={isSaving}
-                    $hasError={!!errors.review}
-                    {...register('review')}
-                />
-                <FlexContainer
-                    $justifyContent="space-between"
-                    $gap="1rem"
-                    $backgroundColor="inherit"
-                >
-                    <Text variant="error" size="sm">
-                        {errors.review?.message}
-                    </Text>
-                    <Text variant="muted" size="xs">
-                        {MY_REVIEW_TEXTS.CHAR_COUNT(reviewLength, REVIEW_LIMITS.REVIEW_MAX_LENGTH)}
-                    </Text>
-                </FlexContainer>
-            </BaseContainer>
+            <ReviewTextField
+                id={REVIEW_TEXT_ID}
+                label={MY_REVIEW_TEXTS.REVIEW_LABEL}
+                rows={5}
+                placeholder={MY_REVIEW_TEXTS.REVIEW_PLACEHOLDER}
+                disabled={isSaving}
+                errorMessage={errors.review?.message}
+                charCountText={MY_REVIEW_TEXTS.CHAR_COUNT(
+                    reviewLength,
+                    REVIEW_LIMITS.REVIEW_MAX_LENGTH
+                )}
+                registration={register('review')}
+            />
             {error && (
                 <Text variant="error" size="sm" role="alert">
                     {error}

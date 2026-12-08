@@ -1,8 +1,8 @@
 import {useState} from 'react';
 import {useForm} from 'react-hook-form';
 import {yupResolver} from '@hookform/resolvers/yup';
-import {BaseContainer, Button, FlexContainer, FormContainer, Text} from '@components/index';
-import * as S from '@pages/Book/components/BookReviews/reviewForm.styled';
+import {Button, FlexContainer, FormContainer, Text} from '@components/index';
+import {ReviewTextField} from '@pages/Book/components/BookReviews/ReviewTextField';
 import {
     commentFormSchema,
     ICommentFormValues,
@@ -54,29 +54,19 @@ export const CommentForm = ({
             $gap="0.75rem"
             $backgroundColor="inherit"
         >
-            <BaseContainer $backgroundColor="inherit">
-                <S.FieldLabel htmlFor={inputId}>{label}</S.FieldLabel>
-                <S.ReviewTextArea
-                    id={inputId}
-                    rows={3}
-                    placeholder={COMMENT_TEXTS.PLACEHOLDER}
-                    disabled={isSaving}
-                    $hasError={!!errors.content}
-                    {...register('content')}
-                />
-                <FlexContainer
-                    $justifyContent="space-between"
-                    $gap="1rem"
-                    $backgroundColor="inherit"
-                >
-                    <Text variant="error" size="sm">
-                        {errors.content?.message}
-                    </Text>
-                    <Text variant="muted" size="xs">
-                        {COMMENT_TEXTS.CHAR_COUNT(contentLength, COMMENT_LIMITS.CONTENT_MAX_LENGTH)}
-                    </Text>
-                </FlexContainer>
-            </BaseContainer>
+            <ReviewTextField
+                id={inputId}
+                label={label}
+                rows={3}
+                placeholder={COMMENT_TEXTS.PLACEHOLDER}
+                disabled={isSaving}
+                errorMessage={errors.content?.message}
+                charCountText={COMMENT_TEXTS.CHAR_COUNT(
+                    contentLength,
+                    COMMENT_LIMITS.CONTENT_MAX_LENGTH
+                )}
+                registration={register('content')}
+            />
             {error && (
                 <Text variant="error" size="sm" role="alert">
                     {error}

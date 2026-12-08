@@ -1,12 +1,10 @@
 import {
-    IReviewChanges,
     IReviewCommentListItem,
+    IReviewUpdateHandlers,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
-export interface IUseReviewCommentsParams {
+export interface IUseReviewCommentsParams extends IReviewUpdateHandlers {
     reviewId: number;
-    onReviewChange: (reviewId: number, changes: IReviewChanges) => void;
-    onReviewNotFound: (reviewId: number) => void;
 }
 
 export type IReviewCommentsProps = IUseReviewCommentsParams;

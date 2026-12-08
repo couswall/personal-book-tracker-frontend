@@ -1,8 +1,10 @@
 import {useRef, useState} from 'react';
-import {isApiErrorWithStatus} from '@api/apiError';
 import {likeReview, unlikeReview} from '@pages/Book/components/BookReviews/bookReviews.api';
 import {IUseReviewLikeParams} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
-import {getErrorMessage} from '@pages/Book/components/BookReviews/bookReviews.utils';
+import {
+    getErrorMessage,
+    isNotFoundError,
+} from '@pages/Book/components/BookReviews/bookReviews.utils';
 
 export const useReviewLike = ({review, onReviewChange, onReviewNotFound}: IUseReviewLikeParams) => {
     const inFlightRef = useRef(false);
@@ -26,7 +28,7 @@ export const useReviewLike = ({review, onReviewChange, onReviewNotFound}: IUseRe
             const like = willLike ? await likeReview(review.id) : await unlikeReview(review.id);
             onReviewChange(review.id, like);
         } catch (likeError) {
-            if (isApiErrorWithStatus(likeError, 404)) {
+            if (isNotFoundError(likeError)) {
                 onReviewNotFound(review.id);
             } else {
                 onReviewChange(review.id, previous);

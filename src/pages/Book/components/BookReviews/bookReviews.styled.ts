@@ -2,6 +2,7 @@ import styled from 'styled-components';
 
 export * from '@pages/Book/components/BookReviews/reviewCard.styled';
 export * from '@pages/Book/components/BookReviews/reviewComments.styled';
+export * from '@pages/Book/components/BookReviews/reviewAvatar.styled';
 
 /* ── Your Review ── */
 
@@ -47,20 +48,6 @@ export const YourReviewAvatar = styled.div<{$bgImage?: string}>`
     border: 2px solid ${({theme}) => theme.colors.primaryColor};
     background-image: url(${({$bgImage}) => $bgImage ?? ''});
     flex-shrink: 0;
-`;
-
-export const AvatarInitials = styled.div`
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: ${({theme}) => theme.colors.primaryColor};
-    background-color: ${({theme}) => theme.colors.primaryColor}26;
-    border: 2px solid ${({theme}) => theme.colors.primaryColor};
 `;
 
 export const ReviewTitleText = styled.h4`
