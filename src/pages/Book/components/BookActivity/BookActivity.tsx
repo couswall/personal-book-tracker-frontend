@@ -1,11 +1,4 @@
-import {
-    BaseContainer,
-    FlexContainer,
-    Icon,
-    IconWrapper,
-    RatingStars,
-    Text,
-} from '@components/index';
+import {BaseContainer, FlexContainer, Icon, IconWrapper, Text} from '@components/index';
 import * as S from '@pages/Book/components/BookActivity/bookActivity.styled';
 import {IBookActivityProps} from '@pages/Book/components/BookActivity/bookActivity.interfaces';
 import {BOOK_ACTIVITY_TEXTS} from '@pages/Book/components/BookActivity/bookActivity.constants';
@@ -86,27 +79,6 @@ export const BookActivity: React.FC<IBookActivityProps> = ({
                         </FlexContainer>
                     </>
                 )}
-
-                <S.Divider />
-
-                <FlexContainer $alignItems="center" $gap="1rem" $backgroundColor="transparent">
-                    <IconWrapper>
-                        <Icon variant="primary" className="fa-solid fa-star" />
-                    </IconWrapper>
-                    <BaseContainer $backgroundColor="inherit">
-                        <Text size="xs" variant="muted" weight="medium">
-                            {BOOK_ACTIVITY_TEXTS.YOUR_RATING}
-                        </Text>
-                        <FlexContainer
-                            $alignItems="center"
-                            $gap="0.75rem"
-                            $backgroundColor="inherit"
-                        >
-                            <RatingStars rating={5} />
-                            <S.TextLink>{BOOK_ACTIVITY_TEXTS.EDIT_RATING}</S.TextLink>
-                        </FlexContainer>
-                    </BaseContainer>
-                </FlexContainer>
             </FlexContainer>
         </S.ActivityCard>
     );
