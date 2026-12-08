@@ -1,5 +1,4 @@
-import {useCallback, useEffect, useState} from 'react';
-import {isApiErrorWithStatus} from '@api/apiError';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {
     createReviewComment,
     deleteReviewComment,
@@ -13,8 +12,11 @@ import {
     appendUniqueById,
     byOldestFirst,
     getErrorMessage,
+    getNextPage,
     isCommentNotFoundError,
+    isNotFoundError,
 } from '@pages/Book/components/BookReviews/bookReviews.utils';
+import {useLoadMore} from '@pages/Book/components/BookReviews/useLoadMore';
 
 export const useReviewComments = ({
     reviewId,
@@ -24,12 +26,14 @@ export const useReviewComments = ({
     const [comments, setComments] = useState<IReviewCommentListItem[]>([]);
     const [total, setTotal] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
-    const [isLoadingMore, setIsLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const addedHereIdsRef = useRef(new Set<number>());
+    const {isLoadingMore, runLoadMore} = useLoadMore();
 
     const fetchPage = useCallback(
         async (page: number) => {
             const result = await getReviewComments(reviewId, {page, limit: COMMENTS_PAGE_LIMIT});
+            result.items.forEach((comment) => addedHereIdsRef.current.delete(comment.id));
             setComments((current) => appendUniqueById(current, result.items).sort(byOldestFirst));
             setTotal(result.total);
             onReviewChange(reviewId, {commentCount: result.total});
@@ -39,7 +43,7 @@ export const useReviewComments = ({
 
     const handleLoadError = useCallback(
         (loadError: unknown) => {
-            if (isApiErrorWithStatus(loadError, 404)) onReviewNotFound(reviewId);
+            if (isNotFoundError(loadError)) onReviewNotFound(reviewId);
             else setError(getErrorMessage(loadError));
         },
         [reviewId, onReviewNotFound]
@@ -59,6 +63,7 @@ export const useReviewComments = ({
     };
 
     const dropComment = (commentId: number) => {
+        addedHereIdsRef.current.delete(commentId);
         setComments((current) => current.filter((comment) => comment.id !== commentId));
         changeCount(-1);
     };
@@ -68,34 +73,33 @@ export const useReviewComments = ({
             dropComment(commentId);
             return null;
         }
-        if (isApiErrorWithStatus(commentError, 404)) {
+        if (isNotFoundError(commentError)) {
             onReviewNotFound(reviewId);
             return null;
         }
         return getErrorMessage(commentError);
     };
 
-    const loadMore = async () => {
-        if (isLoadingMore) return;
-        setIsLoadingMore(true);
-        setError(null);
-        try {
-            await fetchPage(Math.floor(comments.length / COMMENTS_PAGE_LIMIT) + 1);
-        } catch (loadError) {
-            handleLoadError(loadError);
-        } finally {
-            setIsLoadingMore(false);
-        }
-    };
+    const loadMore = () =>
+        runLoadMore(async () => {
+            setError(null);
+            const loadedFromServer = comments.length - addedHereIdsRef.current.size;
+            try {
+                await fetchPage(getNextPage(loadedFromServer, COMMENTS_PAGE_LIMIT));
+            } catch (loadError) {
+                handleLoadError(loadError);
+            }
+        });
 
     const add = async (content: string): Promise<string | null> => {
         try {
             const comment = await createReviewComment(reviewId, content);
+            addedHereIdsRef.current.add(comment.id);
             setComments((current) => appendUniqueById(current, [comment]).sort(byOldestFirst));
             changeCount(1);
             return null;
         } catch (addError) {
-            if (!isApiErrorWithStatus(addError, 404)) return getErrorMessage(addError);
+            if (!isNotFoundError(addError)) return getErrorMessage(addError);
             onReviewNotFound(reviewId);
             return null;
         }

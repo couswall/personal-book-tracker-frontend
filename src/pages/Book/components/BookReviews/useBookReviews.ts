@@ -8,38 +8,38 @@ import {REVIEWS_PAGE_LIMIT} from '@pages/Book/components/BookReviews/bookReviews
 import {
     appendUniqueById,
     getErrorMessage,
+    getNextPage,
 } from '@pages/Book/components/BookReviews/bookReviews.utils';
+import {useLoadMore} from '@pages/Book/components/BookReviews/useLoadMore';
 
 export const useBookReviews = (apiBookId: string) => {
     const [reviews, setReviews] = useState<IReviewListItem[]>([]);
     const [total, setTotal] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
-    const [isLoadingMore, setIsLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const latestRequestRef = useRef(0);
+    const listVersionRef = useRef(0);
+    const {isLoadingMore, runLoadMore} = useLoadMore();
 
     const loadPage = useCallback(
         async (pageToLoad: number, append: boolean) => {
-            const requestId = ++latestRequestRef.current;
-            const isLatest = () => requestId === latestRequestRef.current;
+            if (!append) listVersionRef.current += 1;
+            const listVersion = listVersionRef.current;
+            const isCurrent = () => listVersion === listVersionRef.current;
             setError(null);
             try {
                 const result = await getBookReviews(apiBookId, {
                     page: pageToLoad,
                     limit: REVIEWS_PAGE_LIMIT,
                 });
-                if (!isLatest()) return;
+                if (!isCurrent()) return;
                 setReviews((current) =>
                     append ? appendUniqueById(current, result.items) : result.items
                 );
                 setTotal(result.total);
             } catch (loadError) {
-                if (isLatest()) setError(getErrorMessage(loadError));
+                if (isCurrent()) setError(getErrorMessage(loadError));
             } finally {
-                if (isLatest()) {
-                    setIsLoading(false);
-                    setIsLoadingMore(false);
-                }
+                if (isCurrent() && !append) setIsLoading(false);
             }
         },
         [apiBookId]
@@ -54,11 +54,8 @@ export const useBookReviews = (apiBookId: string) => {
 
     const refresh = useCallback(() => loadPage(1, false), [loadPage]);
 
-    const loadMore = () => {
-        if (isLoadingMore) return;
-        setIsLoadingMore(true);
-        loadPage(Math.floor(reviews.length / REVIEWS_PAGE_LIMIT) + 1, true);
-    };
+    const loadMore = () =>
+        runLoadMore(() => loadPage(getNextPage(reviews.length, REVIEWS_PAGE_LIMIT), true));
 
     const patchReview = useCallback((reviewId: number, changes: IReviewChanges) => {
         setReviews((current) =>

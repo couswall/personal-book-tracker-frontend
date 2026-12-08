@@ -1,8 +1,10 @@
-import {isApiErrorWithMessage} from '@api/apiError';
+import {isApiErrorWithMessage, isApiErrorWithStatus} from '@api/apiError';
 import {API_ERROR_MSGS, GENERAL_ERROR_MSGS} from '@constants/errorMessages';
 
 export const getErrorMessage = (error: unknown): string =>
     error instanceof Error ? error.message : GENERAL_ERROR_MSGS.SOMETHING_WENT_WRONG;
+
+export const isNotFoundError = (error: unknown): boolean => isApiErrorWithStatus(error, 404);
 
 export const isAlreadyReviewedError = (error: unknown): boolean =>
     isApiErrorWithMessage(error, 400, API_ERROR_MSGS.ALREADY_REVIEWED);
@@ -34,3 +36,6 @@ export const appendUniqueById = <T extends {id: number}>(current: T[], incoming:
 
 export const byOldestFirst = <T extends {id: number; createdAt: string}>(a: T, b: T): number =>
     new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() || a.id - b.id;
+
+export const getNextPage = (loadedCount: number, pageLimit: number): number =>
+    Math.floor(loadedCount / pageLimit) + 1;

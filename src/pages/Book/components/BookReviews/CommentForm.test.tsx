@@ -73,4 +73,14 @@ describe('CommentForm validation', () => {
         expect(onSubmit).toHaveBeenCalledWith(longest);
         expect(screen.queryByText(COMMENT_FORM_ERRORS.MAX_LENGTH)).not.toBeInTheDocument();
     });
+
+    it('ignores surrounding spaces when checking the limit', async () => {
+        const {submitWith} = renderCommentForm();
+        const longest = 'a'.repeat(COMMENT_LIMITS.CONTENT_MAX_LENGTH);
+
+        await submitWith(`  ${longest}  `);
+
+        expect(onSubmit).toHaveBeenCalledWith(longest);
+        expect(screen.queryByText(COMMENT_FORM_ERRORS.MAX_LENGTH)).not.toBeInTheDocument();
+    });
 });

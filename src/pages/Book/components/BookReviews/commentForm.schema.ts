@@ -9,7 +9,11 @@ export const commentFormSchema = yup.object({
         .string()
         .required(COMMENT_FORM_ERRORS.REQUIRED)
         .test('not-blank', COMMENT_FORM_ERRORS.BLANK, (value) => value.trim().length > 0)
-        .max(COMMENT_LIMITS.CONTENT_MAX_LENGTH, COMMENT_FORM_ERRORS.MAX_LENGTH),
+        .test(
+            'max-trimmed-length',
+            COMMENT_FORM_ERRORS.MAX_LENGTH,
+            (value) => value.trim().length <= COMMENT_LIMITS.CONTENT_MAX_LENGTH
+        ),
 });
 
 export type ICommentFormValues = yup.InferType<typeof commentFormSchema>;
