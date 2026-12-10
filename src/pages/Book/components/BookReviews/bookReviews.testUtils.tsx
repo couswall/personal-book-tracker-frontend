@@ -4,10 +4,13 @@ import userEvent from '@testing-library/user-event';
 import {BookReviews} from '@pages/Book/components/BookReviews/BookReviews';
 import {renderWithProviders} from '@src/testUtils/renderWithProviders';
 import {authSlice} from '@store/index';
+import * as reviewsApi from '@pages/Book/components/BookReviews/bookReviews.api';
 import {
     IPage,
     IReviewCommentListItem,
     IReviewListItem,
+    IReviewSummary,
+    StarRating,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
 export const API_BOOK_ID = 'OXf3o_EBrxYC';
@@ -51,16 +54,33 @@ export function makePage<T>(items: T[], total = items.length, page = 1): IPage<T
     return {page, limit: 10, total, items};
 }
 
+const STAR_LEVELS: StarRating[] = [5, 4, 3, 2, 1];
+
+type StarCounts = [number, number, number, number, number];
+
+export const makeSummary = (counts: StarCounts = [0, 0, 0, 0, 0]): IReviewSummary => {
+    const breakdown = STAR_LEVELS.map((stars, index) => ({stars, count: counts[index]}));
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    const starSum = breakdown.reduce((sum, {stars, count}) => sum + stars * count, 0);
+    return {
+        total,
+        averageRating: total > 0 ? Math.round((starSum / total) * 10) / 10 : 0,
+        breakdown,
+    };
+};
+
+export const resetReviewsApiMocks = () => {
+    vi.resetAllMocks();
+    const api = vi.mocked(reviewsApi);
+    api.getMyReview.mockResolvedValue(null);
+    api.getReviewSummary.mockResolvedValue(makeSummary());
+};
+
 export const renderBookReviews = () => {
     const onReviewsChanged = vi.fn();
     const authState = authSlice.getInitialState();
     const view = renderWithProviders(
-        <BookReviews
-            apiBookId={API_BOOK_ID}
-            averageRating={4}
-            reviewCount={1}
-            onReviewsChanged={onReviewsChanged}
-        />,
+        <BookReviews apiBookId={API_BOOK_ID} onReviewsChanged={onReviewsChanged} />,
         {
             preloadedState: {
                 auth: {...authState, user: {...authState.user, id: CURRENT_USER_ID}},

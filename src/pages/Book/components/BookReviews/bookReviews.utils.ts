@@ -1,5 +1,7 @@
 import {isApiErrorWithMessage, isApiErrorWithStatus} from '@api/apiError';
 import {API_ERROR_MSGS, GENERAL_ERROR_MSGS} from '@constants/errorMessages';
+import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {StarRating} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
 export const getErrorMessage = (error: unknown): string =>
     error instanceof Error ? error.message : GENERAL_ERROR_MSGS.SOMETHING_WENT_WRONG;
@@ -36,6 +38,14 @@ export const appendUniqueById = <T extends {id: number}>(current: T[], incoming:
 
 export const byOldestFirst = <T extends {id: number; createdAt: string}>(a: T, b: T): number =>
     new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() || a.id - b.id;
+
+export const getBarPercentage = (count: number, total: number): number =>
+    total > 0 ? (count / total) * 100 : 0;
+
+export const getEmptyReviewsText = (rating: StarRating | undefined): string =>
+    rating === undefined
+        ? BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS
+        : BOOK_REVIEWS_TEXTS.NO_FILTERED_REVIEWS(rating);
 
 export const getNextPage = (loadedCount: number, pageLimit: number): number =>
     Math.floor(loadedCount / pageLimit) + 1;

@@ -1,3 +1,5 @@
+import {ReviewSort, StarRating} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+
 export const BOOK_REVIEWS_TEXTS = {
     YOUR_REVIEW_BADGE: 'Your Review',
     EDIT: 'Edit',
@@ -5,8 +7,10 @@ export const BOOK_REVIEWS_TEXTS = {
     WRITE_REVIEW: 'Write a Review',
     COMMUNITY_REVIEWS_TITLE: 'Community Reviews',
     SORT_BY: 'Sort by:',
-    MOST_HELPFUL: 'Most Helpful',
-    VERIFIED_PURCHASE: 'Verified Purchase',
+    SORT_REVIEWS: 'Sort reviews',
+    SHOWING_STARS: (stars: StarRating) => `Showing ${stars}-star reviews`,
+    SHOW_ALL: 'Show all',
+    NO_FILTERED_REVIEWS: (stars: StarRating) => `No ${stars}-star reviews yet`,
     LIKE_REVIEW: 'Like this review',
     UNLIKE_REVIEW: 'Unlike this review',
     COMMENTS: (count: number) => `Comments (${count})`,
@@ -15,6 +19,10 @@ export const BOOK_REVIEWS_TEXTS = {
     LOAD_MORE_REVIEWS: 'Load more reviews',
     NO_REVIEWS_YET: 'No reviews yet',
     TOTAL_REVIEWS: (count: number) => `${count} ${count === 1 ? 'review' : 'reviews'}`,
+    RATING_BREAKDOWN: 'Rating breakdown',
+    STARS: (stars: StarRating) => `${stars} ${stars === 1 ? 'star' : 'stars'}`,
+    FILTER_BY_STARS: (stars: StarRating, count: number) =>
+        `Show ${stars}-star reviews (${count} ${count === 1 ? 'review' : 'reviews'})`,
 };
 
 export const REVIEW_TEXT_ID = 'my-review-text';
@@ -51,12 +59,12 @@ export const REVIEW_FORM_ERRORS = {
     REVIEW_MAX_LENGTH: `Your review can have at most ${REVIEW_LIMITS.REVIEW_MAX_LENGTH} characters`,
 };
 
-export const RATING_BARS = [
-    {label: '5 Stars', percentage: 78, opacity: 1},
-    {label: '4 Stars', percentage: 15, opacity: 0.7},
-    {label: '3 Stars', percentage: 4, opacity: 0.4},
-    {label: '2 Stars', percentage: 2, opacity: 0.1, white: true},
-    {label: '1 Stars', percentage: 1, opacity: 0.1, white: true},
-];
-
 export const REVIEWS_PAGE_LIMIT = 10;
+
+export const DEFAULT_REVIEW_SORT: ReviewSort = 'newest';
+
+export const REVIEW_SORT_OPTIONS: {value: ReviewSort; label: string}[] = [
+    {value: 'newest', label: 'Newest'},
+    {value: 'oldest', label: 'Oldest'},
+    {value: 'most_liked', label: 'Most liked'},
+];

@@ -7,7 +7,10 @@ import {
     COMMENT_TEXTS,
     COMMENTS_PAGE_LIMIT,
 } from '@pages/Book/components/BookReviews/reviewComments.constants';
-import {makeComment} from '@pages/Book/components/BookReviews/bookReviews.testUtils';
+import {
+    makeComment,
+    resetReviewsApiMocks,
+} from '@pages/Book/components/BookReviews/bookReviews.testUtils';
 import {
     api,
     commentsButton,
@@ -23,8 +26,7 @@ vi.mock('@pages/Book/components/BookReviews/bookReviews.api');
 
 describe('ReviewComments', () => {
     beforeEach(() => {
-        vi.resetAllMocks();
-        api.getMyReview.mockResolvedValue(null);
+        resetReviewsApiMocks();
     });
 
     it('loads the comments when opened and syncs the count with the server', async () => {

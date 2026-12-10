@@ -112,12 +112,7 @@ export const Book = () => {
                         )}
                     </BaseContainer>
 
-                    <BookReviews
-                        apiBookId={id}
-                        averageRating={book.averageRating}
-                        reviewCount={book.reviewCount}
-                        onReviewsChanged={refreshBook}
-                    />
+                    <BookReviews key={id} apiBookId={id} onReviewsChanged={refreshBook} />
                 </FlexContainer>
 
                 <BaseContainer $gridColumn="span 4 / span 4" $lgGridColumn="unset">

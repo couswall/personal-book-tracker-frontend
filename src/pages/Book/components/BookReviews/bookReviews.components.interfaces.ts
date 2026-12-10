@@ -1,16 +1,29 @@
 import {UseFormRegisterReturn} from 'react-hook-form';
 import {
+    IReviewFilters,
     IReviewListItem,
+    IReviewSummary,
     IReviewUpdateHandlers,
+    ReviewSort,
+    ReviewSummaryState,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 
-export interface IGlobalRatingProps {
-    averageRating: number;
-    reviewCount: number;
+interface IWithFilters {
+    filters: IReviewFilters;
 }
 
-export interface IBookReviewsProps extends IGlobalRatingProps {
+export interface IRatingBreakdownProps extends IWithFilters {
+    summary: IReviewSummary;
+}
+
+export type IRatingSummaryProps = IRatingBreakdownProps;
+
+export interface IGlobalRatingProps extends IWithFilters {
+    summaryState: ReviewSummaryState;
+}
+
+export interface IBookReviewsProps {
     apiBookId: string;
     onReviewsChanged: () => void;
 }
@@ -45,7 +58,14 @@ export interface IUseReviewLikeParams extends IReviewUpdateHandlers {
 
 export type IReviewCardProps = IUseReviewLikeParams;
 
-export interface ICommunityReviewsProps extends IReviewUpdateHandlers {
+export interface IReviewsSortByProps {
+    sort: ReviewSort;
+    onSortChange: (sort: ReviewSort) => void;
+}
+
+export type ICommunityReviewsHeaderProps = IWithFilters;
+
+export interface ICommunityReviewsProps extends IReviewUpdateHandlers, IWithFilters {
     reviews: IReviewListItem[];
     isLoading: boolean;
     isLoadingMore: boolean;

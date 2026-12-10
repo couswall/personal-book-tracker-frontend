@@ -59,6 +59,39 @@ export interface IPageParams {
     limit: number;
 }
 
+export type ReviewSort = 'newest' | 'oldest' | 'most_liked';
+
+export type StarRating = 1 | 2 | 3 | 4 | 5;
+
+export interface IReviewListFilters {
+    rating?: StarRating;
+    sort: ReviewSort;
+}
+
+export type IReviewListParams = IPageParams & IReviewListFilters;
+
+export interface IReviewFilters extends IReviewListFilters {
+    setSort: (sort: ReviewSort) => void;
+    toggleRating: (stars: StarRating) => void;
+    clearRating: () => void;
+}
+
+export interface IRatingBreakdownItem {
+    stars: StarRating;
+    count: number;
+}
+
+export interface IReviewSummary {
+    total: number;
+    averageRating: number;
+    breakdown: IRatingBreakdownItem[];
+}
+
+export type ReviewSummaryState =
+    | {status: 'loading'}
+    | {status: 'error'; message: string}
+    | {status: 'ready'; summary: IReviewSummary};
+
 export interface ICreateReviewBody {
     apiBookId: string;
     rating: number;

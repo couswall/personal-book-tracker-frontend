@@ -8,6 +8,7 @@ import {
     makePage,
     makeReview,
     renderBookReviews,
+    resetReviewsApiMocks,
 } from '@pages/Book/components/BookReviews/bookReviews.testUtils';
 
 vi.mock('@pages/Book/components/BookReviews/bookReviews.api');
@@ -28,8 +29,7 @@ const pendingLike = () => {
 
 describe('ReviewCard likes', () => {
     beforeEach(() => {
-        vi.resetAllMocks();
-        api.getMyReview.mockResolvedValue(null);
+        resetReviewsApiMocks();
     });
 
     it('adds one straight away and then shows the count from the server', async () => {

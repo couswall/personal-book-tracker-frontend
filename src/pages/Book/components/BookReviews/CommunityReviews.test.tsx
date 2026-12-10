@@ -14,6 +14,7 @@ import {
     makeReview,
     makeReviews,
     renderBookReviews,
+    resetReviewsApiMocks,
 } from '@pages/Book/components/BookReviews/bookReviews.testUtils';
 
 vi.mock('@pages/Book/components/BookReviews/bookReviews.api');
@@ -24,8 +25,7 @@ const loadMoreButton = () =>
 
 describe('CommunityReviews', () => {
     beforeEach(() => {
-        vi.resetAllMocks();
-        api.getMyReview.mockResolvedValue(null);
+        resetReviewsApiMocks();
     });
 
     it('shows the first page of reviews', async () => {
@@ -38,6 +38,7 @@ describe('CommunityReviews', () => {
         expect(api.getBookReviews).toHaveBeenCalledWith(API_BOOK_ID, {
             page: 1,
             limit: REVIEWS_PAGE_LIMIT,
+            sort: 'newest',
         });
         expect(loadMoreButton()).not.toBeInTheDocument();
     });
@@ -58,6 +59,7 @@ describe('CommunityReviews', () => {
         expect(api.getBookReviews).toHaveBeenLastCalledWith(API_BOOK_ID, {
             page: 2,
             limit: REVIEWS_PAGE_LIMIT,
+            sort: 'newest',
         });
         expect(loadMoreButton()).not.toBeInTheDocument();
     });
@@ -97,6 +99,7 @@ describe('CommunityReviews', () => {
         expect(api.getBookReviews).toHaveBeenLastCalledWith(API_BOOK_ID, {
             page: 1,
             limit: REVIEWS_PAGE_LIMIT,
+            sort: 'newest',
         });
         expect(screen.getAllByRole('article')).toHaveLength(10);
 
@@ -107,6 +110,7 @@ describe('CommunityReviews', () => {
         expect(api.getBookReviews).toHaveBeenLastCalledWith(API_BOOK_ID, {
             page: 2,
             limit: REVIEWS_PAGE_LIMIT,
+            sort: 'newest',
         });
         expect(screen.getAllByRole('article')).toHaveLength(11);
         expect(loadMoreButton()).not.toBeInTheDocument();

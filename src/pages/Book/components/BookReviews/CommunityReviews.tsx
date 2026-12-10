@@ -1,13 +1,8 @@
-import {
-    BaseContainer,
-    Button,
-    FlexContainer,
-    LoadingSpinner,
-    Text,
-    TitleH4,
-} from '@components/index';
+import {BaseContainer, Button, FlexContainer, LoadingSpinner, Text} from '@components/index';
 import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {getEmptyReviewsText} from '@pages/Book/components/BookReviews/bookReviews.utils';
 import {ReviewCard} from '@pages/Book/components/BookReviews/ReviewCard';
+import {CommunityReviewsHeader} from '@pages/Book/components/BookReviews/CommunityReviewsHeader';
 import {ICommunityReviewsProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
 export const CommunityReviews = ({
@@ -16,12 +11,13 @@ export const CommunityReviews = ({
     isLoadingMore,
     error,
     hasMore,
+    filters,
     onLoadMore,
     onReviewChange,
     onReviewNotFound,
 }: ICommunityReviewsProps) => (
     <BaseContainer as="section">
-        <TitleH4 $marginBottom="2rem">{BOOK_REVIEWS_TEXTS.COMMUNITY_REVIEWS_TITLE}</TitleH4>
+        <CommunityReviewsHeader filters={filters} />
 
         {isLoading ? (
             <FlexContainer $justifyContent="center">
@@ -30,7 +26,7 @@ export const CommunityReviews = ({
         ) : (
             <>
                 {reviews.length === 0 && !error && (
-                    <Text variant="muted">{BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS}</Text>
+                    <Text variant="muted">{getEmptyReviewsText(filters.rating)}</Text>
                 )}
 
                 <FlexContainer $flexDirection="column" $gap="1.5rem" $backgroundColor="inherit">

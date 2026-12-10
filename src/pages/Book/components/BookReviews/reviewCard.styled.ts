@@ -19,21 +19,6 @@ export const ReviewCard = styled.div`
     }
 `;
 
-export const VerifiedBadge = styled.span`
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    background-color: ${({theme}) => theme.colors.secondaryColor}1A;
-    color: ${({theme}) => theme.colors.secondaryColor};
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 9999px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border: 1px solid ${({theme}) => theme.colors.secondaryColor}33;
-`;
-
 export const InteractionBtn = styled.button<{$active?: boolean}>`
     display: flex;
     font-family: inherit;

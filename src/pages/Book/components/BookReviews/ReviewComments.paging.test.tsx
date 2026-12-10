@@ -8,6 +8,7 @@ import {
     makeComment,
     makeComments,
     makePage,
+    resetReviewsApiMocks,
 } from '@pages/Book/components/BookReviews/bookReviews.testUtils';
 import {
     api,
@@ -23,8 +24,7 @@ vi.mock('@pages/Book/components/BookReviews/bookReviews.api');
 
 describe('ReviewComments paging', {timeout: 15000}, () => {
     beforeEach(() => {
-        vi.resetAllMocks();
-        api.getMyReview.mockResolvedValue(null);
+        resetReviewsApiMocks();
     });
 
     it('loads more comments from the right page after a delete', async () => {
