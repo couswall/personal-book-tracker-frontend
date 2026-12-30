@@ -15,6 +15,9 @@ export const endpoints = {
     addBookToBookshelf: 'bookshelfBook/addToBookshelf',
     updateReadingProgress: 'bookshelfBook/updateReadingProgress',
     getDashboard: 'dashboard',
+    getMyProfile: 'user/me',
+    avatar: 'user/me/avatar',
+    uploadAvatar: 'user/me/avatar/upload',
 };
 
 interface MockJsonOptions {
