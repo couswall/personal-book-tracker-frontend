@@ -2,9 +2,7 @@ import styled, {css, DefaultTheme, keyframes} from 'styled-components';
 import {FlexContainer, IFlexContainerProps, Text} from '@components/index';
 
 interface IBookshelfOptionsContainerProps extends IFlexContainerProps {
-    /** The shelf the book is on right now. */
     $isCurrent: boolean;
-    /** The shelf the user just picked (being saved). */
     $isTarget: boolean;
     $isLoading?: boolean;
 }

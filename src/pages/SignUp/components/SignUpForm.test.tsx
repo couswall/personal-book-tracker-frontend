@@ -69,7 +69,7 @@ describe('SignUpForm', () => {
                     success: true,
                     message: '',
                     data: {
-                        user: {id: 1, ...validUser},
+                        user: {id: 1, ...validUser, avatarKey: null, avatarUrl: null},
                         token: 'abc123',
                     },
                 })

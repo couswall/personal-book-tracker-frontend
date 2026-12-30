@@ -15,7 +15,14 @@ const authenticatedState = {
     ...authSlice.getInitialState(),
     status: AuthStatus.Authenticated,
     token: 'abc123',
-    user: {id: 1, fullName: 'Jane Doe', username: 'jane', email: 'jane@test.com'},
+    user: {
+        id: 1,
+        fullName: 'Jane Doe',
+        username: 'jane',
+        email: 'jane@test.com',
+        avatarKey: null,
+        avatarUrl: null,
+    },
 };
 
 describe('Navbar', () => {

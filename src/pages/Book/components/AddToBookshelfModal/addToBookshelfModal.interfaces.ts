@@ -1,10 +1,6 @@
 import {IBookshelfWithStatus, IRead} from '@pages/Book/book.interfaces';
 import {AlertVariant} from '@pages/Book/hooks/hooks.interfaces';
 
-/**
- * The request helpers only send the request. The caller reloads the book's status afterwards,
- * so a failed reload isn't reported as a failed add/move/remove.
- */
 export interface IAddToBookshelfParams {
     bookshelfId: number;
     apiBookId: string;

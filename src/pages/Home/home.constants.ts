@@ -5,7 +5,6 @@ import {pluralize} from '@helpers/pluralize';
 export const getBookDetailPath = (apiBookId: string): string =>
     privateRoutes.book.replace(':id', encodeURIComponent(apiBookId));
 
-/** "1 book", "3 books". */
 export const pluralizeBooks = (count: number): string => pluralize(count, 'book');
 
 export const HOME_TEXTS = {
@@ -35,7 +34,6 @@ export const HOME_TEXTS = {
     RETRY: 'Try again',
 };
 
-/** Pieces of the reading challenge's motivational message. See buildChallengeMessage. */
 export const CHALLENGE_MESSAGES = {
     COMPLETED: (goal: number) => `You reached your goal of ${pluralizeBooks(goal)}!`,
     AHEAD: "You're ahead of schedule! Keep it up!",

@@ -1,11 +1,13 @@
 import {describe, expect, it} from 'vitest';
-import {authSlice, cleanErrorMessages} from '@store/auth/authSlice';
+import {authSlice, cleanErrorMessages, updateUser} from '@store/auth/authSlice';
 import {loginUser, logoutUser, refreshToken, registerUser} from '@store/auth/thunks';
 import {
     AuthStatus,
     IAuthSliceState,
     ILoginParams,
+    ILoginSuccessRes,
     IRegisterUserParams,
+    IUser,
 } from '@store/auth/interfaces';
 import {GENERAL_ERROR_MSGS} from '@constants/errorMessages';
 
@@ -17,8 +19,15 @@ const newUser: IRegisterUserParams = {
     email: 'jane@test.com',
     password: 'Secret1!',
 };
-const loginSuccessRes = {
-    user: {id: 1, fullName: 'Jane Doe', username: 'jane', email: 'jane@test.com'},
+const loginSuccessRes: ILoginSuccessRes = {
+    user: {
+        id: 1,
+        fullName: 'Jane Doe',
+        username: 'jane',
+        email: 'jane@test.com',
+        avatarKey: null,
+        avatarUrl: null,
+    },
     token: 'abc123',
 };
 
@@ -55,6 +64,26 @@ describe('authSlice reducers', () => {
         const state = authSlice.reducer(stateWithErrors, cleanErrorMessages());
 
         expect(state.errors).toEqual(getInitialState().errors);
+    });
+
+    it('updateUser replaces the signed-in user and keeps the session', () => {
+        const signedIn = authSlice.reducer(
+            getInitialState(),
+            refreshToken.fulfilled(loginSuccessRes, 'reqId')
+        );
+        const updatedUser: IUser = {...loginSuccessRes.user, avatarKey: 'luna'};
+
+        const state = authSlice.reducer(signedIn, updateUser(updatedUser));
+
+        expect(state).toEqual({...signedIn, user: updatedUser});
+    });
+
+    it('updateUser ignores a user who is no longer signed in', () => {
+        const signedOut = authSlice.reducer(getInitialState(), logoutUser.fulfilled(undefined, ''));
+
+        const state = authSlice.reducer(signedOut, updateUser(loginSuccessRes.user));
+
+        expect(state).toEqual(signedOut);
     });
 });
 

@@ -25,7 +25,14 @@ const refreshSucceeds = () =>
             success: true,
             message: '',
             data: {
-                user: {id: 1, fullName: 'Jane Doe', username: 'jane', email: 'jane@test.com'},
+                user: {
+                    id: 1,
+                    fullName: 'Jane Doe',
+                    username: 'jane',
+                    email: 'jane@test.com',
+                    avatarKey: null,
+                    avatarUrl: null,
+                },
                 token: 'new-access-token',
             },
         })
