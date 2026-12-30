@@ -3,11 +3,10 @@ import {useLocation, useNavigate} from 'react-router';
 import {useRef, useState} from 'react';
 import {AppDispatch, RootState} from '@store/store';
 import {useClickOutside} from '@components/Navbar/hooks/useClickOutside';
-import {FlexContainer, Icon, Image, Button} from '@components/index';
+import {FlexContainer, Icon, Avatar, Button} from '@components/index';
 import {SubMenuNav} from '@components/Navbar/components/index';
 import {SearchingNavbar} from '@components/Navbar/components/SearchingNavbar/SearchingNavbar';
 import {toggleDarkMode} from '@store/index';
-import robotImg from '/assets/avatar-robot.jpg';
 import {privateRoutes} from '@routes/routes';
 import {NAVBAR_ARIA_LABELS} from '@components/Navbar/constants';
 
@@ -17,6 +16,7 @@ export const NavbarIcons = () => {
     const {pathname} = useLocation();
     const [showSubNav, setShowSubNav] = useState<boolean>(false);
     const {isDarkMode} = useSelector((state: RootState) => state.darkMode);
+    const {user} = useSelector((state: RootState) => state.auth);
     const subMenuRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
     useClickOutside([subMenuRef, triggerRef], () => setShowSubNav(false));
@@ -71,14 +71,7 @@ export const NavbarIcons = () => {
                     onClick={() => setShowSubNav(!showSubNav)}
                     aria-label={NAVBAR_ARIA_LABELS.OPEN_ACCOUNT_MENU}
                 >
-                    <FlexContainer
-                        $height="32px"
-                        $width="32px"
-                        $borderRadius="50%"
-                        $overflow="hidden"
-                    >
-                        <Image src={robotImg} $objectFit="cover" alt="" />
-                    </FlexContainer>
+                    <Avatar user={user} size="32px" alt="" />
                     <Icon variant="muted" className="fa-solid fa-angle-down" size="md" />
                 </Button>
                 <SubMenuNav isVisible={showSubNav} subMenuRef={subMenuRef} />

@@ -8,6 +8,7 @@ export * from './Navbar/Navbar';
 export * from './Navbar/styles';
 export * from './Loaders/index';
 export * from './Image/index';
+export * from './Avatar/index';
 export * from './Logo/index';
 export * from './Logo/LogoIcon';
 export * from './Modal/index';

@@ -1,13 +1,14 @@
 import {describe, expect, it} from 'vitest';
-import {screen, waitFor} from '@testing-library/react';
+import {act, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {http, HttpResponse} from 'msw';
 import {server} from '@src/testUtils/mswServer';
 import {apiUrl, urlWeb} from '@constants/apiEndpoints';
 import {Navbar} from '@components/Navbar/Navbar';
 import {NAVBAR_ARIA_LABELS, SUB_MENU} from '@components/Navbar/constants';
+import {AVATAR_IMAGES, DEFAULT_AVATAR} from '@constants/avatars';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
-import {authSlice} from '@store/auth/authSlice';
+import {authSlice, updateUser} from '@store/auth/authSlice';
 import {AuthStatus} from '@store/auth/interfaces';
 import {renderWithProviders} from '@src/testUtils/renderWithProviders';
 
@@ -45,6 +46,46 @@ describe('Navbar', () => {
 
         expect(screen.getByText(SUB_MENU.WELCOME_BACK)).toBeInTheDocument();
         expect(screen.getByText('Jane')).toBeInTheDocument();
+    });
+
+    it("shows the signed-in user's avatar and updates it when the user changes", async () => {
+        const {store} = renderWithProviders(<Navbar />, {
+            preloadedState: {auth: authenticatedState},
+        });
+        const accountMenu = screen.getByRole('button', {
+            name: NAVBAR_ARIA_LABELS.OPEN_ACCOUNT_MENU,
+        });
+        expect(within(accountMenu).getByRole('presentation')).toHaveAttribute(
+            'src',
+            DEFAULT_AVATAR
+        );
+
+        act(() => {
+            store.dispatch(updateUser({...authenticatedState.user, avatarKey: 'luna'}));
+        });
+
+        expect(within(accountMenu).getByRole('presentation')).toHaveAttribute(
+            'src',
+            AVATAR_IMAGES.luna
+        );
+    });
+
+    it("shows the signed-in user's avatar in the mobile sidebar", async () => {
+        renderWithProviders(<Navbar />, {
+            preloadedState: {
+                auth: {
+                    ...authenticatedState,
+                    user: {...authenticatedState.user, avatarKey: 'luna'},
+                },
+            },
+        });
+        const user = userEvent.setup();
+
+        await user.click(screen.getByLabelText(NAVBAR_ARIA_LABELS.OPEN_NAVIGATION_MENU));
+
+        const avatars = screen.getAllByRole('presentation');
+        expect(avatars).toHaveLength(2);
+        avatars.forEach((avatar) => expect(avatar).toHaveAttribute('src', AVATAR_IMAGES.luna));
     });
 
     it('calls the logout endpoint and clears the session when Logout is clicked', async () => {

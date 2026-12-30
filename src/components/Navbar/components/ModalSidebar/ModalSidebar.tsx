@@ -2,12 +2,11 @@ import {useSelector} from 'react-redux';
 import {useLocation, useNavigate} from 'react-router';
 import React from 'react';
 import {RootState} from '@store/store';
-import {Modal, FlexContainer, LogoIcon, Icon, Image, Text} from '@components/index';
+import {Modal, FlexContainer, LogoIcon, Icon, Avatar, Text} from '@components/index';
 import {
     ModalSidebarContainer,
     NavSidebarItem,
 } from '@components/Navbar/components/ModalSidebar/styles';
-import robotImg from '/assets/avatar-robot.jpg';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
 import {NAVBAR_ARIA_LABELS, navbarRoutes} from '@components/Navbar/constants';
 import {ModalSidebarProps} from '@components/Navbar/components/interfaces';
@@ -79,14 +78,7 @@ export const ModalSidebar: React.FC<ModalSidebarProps> = ({isMenuOpen, setIsMenu
                     $backgroundColor="inherit"
                     $gap="1rem"
                 >
-                    <FlexContainer
-                        $height="32px"
-                        $width="32px"
-                        $borderRadius="50%"
-                        $overflow="hidden"
-                    >
-                        <Image src={robotImg} $objectFit="cover" alt="" />
-                    </FlexContainer>
+                    <Avatar user={user} size="32px" alt="" />
                     <FlexContainer
                         $backgroundColor="inherit"
                         $flexDirection="column"
