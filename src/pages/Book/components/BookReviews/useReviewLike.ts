@@ -1,10 +1,8 @@
 import {useRef, useState} from 'react';
+import {getErrorMessage} from '@helpers/getErrorMessage';
 import {likeReview, unlikeReview} from '@pages/Book/components/BookReviews/bookReviews.api';
 import {IUseReviewLikeParams} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
-import {
-    getErrorMessage,
-    isNotFoundError,
-} from '@pages/Book/components/BookReviews/bookReviews.utils';
+import {isNotFoundError} from '@pages/Book/components/BookReviews/bookReviews.utils';
 
 export const useReviewLike = ({review, onReviewChange, onReviewNotFound}: IUseReviewLikeParams) => {
     const inFlightRef = useRef(false);

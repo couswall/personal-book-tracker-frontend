@@ -1,7 +1,7 @@
 import {useEffect} from 'react';
 import {Navigate, Route, Routes} from 'react-router';
 import {useDispatch, useSelector} from 'react-redux';
-import {MyBooks, Login, SignUp, Book, Search, Home} from '@pages/index';
+import {MyBooks, Login, SignUp, Book, Search, Home, Profile} from '@pages/index';
 import {AppDispatch, RootState} from '@store/store';
 import {refreshToken} from '@store/auth/thunks';
 import {privateRoutes, publicRoutes} from '@routes/routes';
@@ -30,6 +30,7 @@ export const AppRouter = () => {
                     <Route path={privateRoutes.myBooks} element={<MyBooks />} />
                     <Route path={privateRoutes.book} element={<Book />} />
                     <Route path={privateRoutes.search} element={<Search />} />
+                    <Route path={privateRoutes.profile} element={<Profile />} />
                 </Route>
             ) : (
                 <>

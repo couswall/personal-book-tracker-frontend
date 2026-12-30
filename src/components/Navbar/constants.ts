@@ -7,7 +7,7 @@ export const navbarRoutes = [
 ];
 
 export const subMenuRoutes = [
-    {label: 'Profile', route: '/', iconClassName: 'fa-regular fa-user'},
+    {label: 'Profile', route: privateRoutes.profile, iconClassName: 'fa-regular fa-user'},
     {label: 'Setting', route: '/', iconClassName: 'fa-solid fa-gear'},
 ];
 
@@ -31,4 +31,5 @@ export const NAVBAR_ARIA_LABELS = {
     OPEN_ACCOUNT_MENU: 'Open account menu',
     OPEN_NAVIGATION_MENU: 'Open navigation menu',
     CLOSE_NAVIGATION_MENU: 'Close navigation menu',
+    VIEW_PROFILE: (fullName: string) => `${fullName}, view profile`,
 };

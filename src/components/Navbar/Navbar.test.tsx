@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {act, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {Route, Routes} from 'react-router';
 import {http, HttpResponse} from 'msw';
 import {server} from '@src/testUtils/mswServer';
 import {apiUrl, urlWeb} from '@constants/apiEndpoints';
@@ -8,6 +9,7 @@ import {Navbar} from '@components/Navbar/Navbar';
 import {NAVBAR_ARIA_LABELS, SUB_MENU} from '@components/Navbar/constants';
 import {AVATAR_IMAGES, DEFAULT_AVATAR} from '@constants/avatars';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
+import {privateRoutes} from '@routes/routes';
 import {authSlice, updateUser} from '@store/auth/authSlice';
 import {AuthStatus} from '@store/auth/interfaces';
 import {renderWithProviders} from '@src/testUtils/renderWithProviders';
@@ -25,6 +27,18 @@ const authenticatedState = {
         avatarUrl: null,
     },
 };
+
+const renderWithProfileRoute = () =>
+    renderWithProviders(
+        <>
+            <Navbar />
+            <Routes>
+                <Route path={privateRoutes.profile} element={<h1>Profile page</h1>} />
+                <Route path="*" element={null} />
+            </Routes>
+        </>,
+        {preloadedState: {auth: authenticatedState}}
+    );
 
 describe('Navbar', () => {
     it('renders the logo and the main nav links', () => {
@@ -86,6 +100,29 @@ describe('Navbar', () => {
         const avatars = screen.getAllByRole('presentation');
         expect(avatars).toHaveLength(2);
         avatars.forEach((avatar) => expect(avatar).toHaveAttribute('src', AVATAR_IMAGES.luna));
+    });
+
+    it('opens the profile page from the account menu and closes the menu', async () => {
+        renderWithProfileRoute();
+        const user = userEvent.setup();
+
+        await user.click(screen.getByRole('button', {name: NAVBAR_ARIA_LABELS.OPEN_ACCOUNT_MENU}));
+        await user.click(screen.getByRole('button', {name: 'Profile'}));
+
+        expect(screen.getByRole('heading', {name: 'Profile page'})).toBeInTheDocument();
+        expect(screen.queryByRole('button', {name: SUB_MENU.LOGOUT})).not.toBeInTheDocument();
+    });
+
+    it('opens the profile page from the mobile sidebar and closes the sidebar', async () => {
+        renderWithProfileRoute();
+        const user = userEvent.setup();
+        const profileButton = {name: NAVBAR_ARIA_LABELS.VIEW_PROFILE('Jane Doe')};
+
+        await user.click(screen.getByLabelText(NAVBAR_ARIA_LABELS.OPEN_NAVIGATION_MENU));
+        await user.click(screen.getByRole('button', profileButton));
+
+        expect(screen.getByRole('heading', {name: 'Profile page'})).toBeInTheDocument();
+        expect(screen.queryByRole('button', profileButton)).not.toBeInTheDocument();
     });
 
     it('calls the logout endpoint and clears the session when Logout is clicked', async () => {

@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {getErrorMessage} from '@helpers/getErrorMessage';
 import {
     createReview,
     deleteReview,
@@ -10,7 +11,6 @@ import {IUseMyReviewParams} from '@pages/Book/components/BookReviews/bookReviews
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 import {MY_REVIEW_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
 import {
-    getErrorMessage,
     isAlreadyReviewedError,
     isNotFoundError,
     toReviewText,

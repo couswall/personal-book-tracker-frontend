@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {getErrorMessage} from '@helpers/getErrorMessage';
 import {
     createReviewComment,
     deleteReviewComment,
@@ -11,7 +12,6 @@ import {COMMENTS_PAGE_LIMIT} from '@pages/Book/components/BookReviews/reviewComm
 import {
     appendUniqueById,
     byOldestFirst,
-    getErrorMessage,
     getNextPage,
     isCommentNotFoundError,
     isNotFoundError,

@@ -74,7 +74,11 @@ export const NavbarIcons = () => {
                     <Avatar user={user} size="32px" alt="" />
                     <Icon variant="muted" className="fa-solid fa-angle-down" size="md" />
                 </Button>
-                <SubMenuNav isVisible={showSubNav} subMenuRef={subMenuRef} />
+                <SubMenuNav
+                    isVisible={showSubNav}
+                    onClose={() => setShowSubNav(false)}
+                    subMenuRef={subMenuRef}
+                />
             </FlexContainer>
         </FlexContainer>
     );
