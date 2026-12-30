@@ -18,6 +18,7 @@ export const urlWeb = {
     createReview: 'review',
     getBookReviews: 'review/book/:apiBookId',
     getMyReview: 'review/book/:apiBookId/mine',
+    getReviewSummary: 'review/book/:apiBookId/summary',
     review: 'review/:id',
     reviewLike: 'review/:id/like',
     reviewComments: 'review/:id/comments',

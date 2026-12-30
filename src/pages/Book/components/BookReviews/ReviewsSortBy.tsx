@@ -1,18 +1,33 @@
-import {Button, FlexContainer, Icon, Text} from '@components/index';
-import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {Button, FlexContainer, Text} from '@components/index';
+import {
+    BOOK_REVIEWS_TEXTS,
+    REVIEW_SORT_OPTIONS,
+} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {IReviewsSortByProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-// Not rendered yet: the API only returns reviews newest first.
-export const ReviewsSortBy = () => (
-    <FlexContainer $alignItems="center" $gap="0.75rem">
-        <Text size="sm" variant="muted">
+export const ReviewsSortBy = ({sort, onSortChange}: IReviewsSortByProps) => (
+    <FlexContainer $alignItems="center" $gap="0.5rem" $flexWrap="wrap" $backgroundColor="inherit">
+        <Text size="sm" variant="muted" aria-hidden="true">
             {BOOK_REVIEWS_TEXTS.SORT_BY}
         </Text>
-        <Button
-            variant="outline"
-            size="sm"
-            rightIcon={<Icon className="fa-solid fa-chevron-down" $fontColor="inherit" />}
+        <FlexContainer
+            role="group"
+            aria-label={BOOK_REVIEWS_TEXTS.SORT_REVIEWS}
+            $gap="0.25rem"
+            $backgroundColor="inherit"
         >
-            {BOOK_REVIEWS_TEXTS.MOST_HELPFUL}
-        </Button>
+            {REVIEW_SORT_OPTIONS.map(({value, label}) => (
+                <Button
+                    key={value}
+                    type="button"
+                    size="sm"
+                    variant={value === sort ? 'primary' : 'ghost'}
+                    aria-pressed={value === sort}
+                    onClick={() => onSortChange(value)}
+                >
+                    {label}
+                </Button>
+            ))}
+        </FlexContainer>
     </FlexContainer>
 );

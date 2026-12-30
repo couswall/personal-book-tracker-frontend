@@ -9,6 +9,7 @@ import {
     getBookReviews,
     getMyReview,
     getReviewComments,
+    getReviewSummary,
     likeReview,
     unlikeReview,
     updateReview,
@@ -69,10 +70,43 @@ describe('bookReviews.api', () => {
         const get = vi.fn().mockResolvedValue(ok({reviews: page}));
         mockedCreatePrivateClient.mockReturnValue(buildClientMock({get}));
 
-        await expect(getBookReviews('OXf3o_EBrxYC', {page: 2, limit: 5})).resolves.toEqual(page);
+        await expect(
+            getBookReviews('OXf3o_EBrxYC', {page: 2, limit: 5, sort: 'newest'})
+        ).resolves.toEqual(page);
         expect(get).toHaveBeenCalledWith('review/book/OXf3o_EBrxYC', {
-            params: {page: 2, limit: 5},
+            params: {page: 2, limit: 5, sort: 'newest'},
         });
+    });
+
+    it('getBookReviews sends the rating filter and the sort with the page', async () => {
+        const get = vi
+            .fn()
+            .mockResolvedValue(ok({reviews: {page: 1, limit: 10, total: 0, items: []}}));
+        mockedCreatePrivateClient.mockReturnValue(buildClientMock({get}));
+
+        await getBookReviews('OXf3o_EBrxYC', {page: 1, limit: 10, rating: 4, sort: 'most_liked'});
+        expect(get).toHaveBeenCalledWith('review/book/OXf3o_EBrxYC', {
+            params: {page: 1, limit: 10, rating: 4, sort: 'most_liked'},
+        });
+    });
+
+    it('getReviewSummary returns the summary of the book', async () => {
+        const summary = {
+            total: 3,
+            averageRating: 3.7,
+            breakdown: [
+                {stars: 5, count: 1},
+                {stars: 4, count: 1},
+                {stars: 3, count: 0},
+                {stars: 2, count: 0},
+                {stars: 1, count: 1},
+            ],
+        };
+        const get = vi.fn().mockResolvedValue(ok({summary}));
+        mockedCreatePrivateClient.mockReturnValue(buildClientMock({get}));
+
+        await expect(getReviewSummary('OXf3o_EBrxYC')).resolves.toEqual(summary);
+        expect(get).toHaveBeenCalledWith('review/book/OXf3o_EBrxYC/summary');
     });
 
     it('getMyReview returns null when the user has no review', async () => {

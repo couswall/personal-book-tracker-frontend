@@ -1,18 +1,44 @@
 import {UseFormRegisterReturn} from 'react-hook-form';
 import {
+    IReviewListFilters,
     IReviewListItem,
+    IReviewSummary,
     IReviewUpdateHandlers,
+    ReviewSort,
+    ReviewSummaryState,
+    StarRating,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 
-export interface IGlobalRatingProps {
-    averageRating: number;
-    reviewCount: number;
+export interface IReviewFilters extends IReviewListFilters {
+    setSort: (sort: ReviewSort) => void;
+    toggleRating: (stars: StarRating) => void;
+    clearRating: () => void;
 }
 
-export interface IBookReviewsProps extends IGlobalRatingProps {
+export interface IReviewSummaryResource {
+    summaryState: ReviewSummaryState;
+    refreshSummary: () => Promise<void>;
+}
+
+interface IRatingFilterProps {
+    selectedRating?: StarRating;
+    onToggleRating: (stars: StarRating) => void;
+}
+
+export interface IRatingBreakdownProps extends IRatingFilterProps {
+    summary: IReviewSummary;
+}
+
+export type IRatingSummaryProps = IRatingBreakdownProps;
+
+export interface IGlobalRatingProps extends IRatingFilterProps {
+    summaryState: ReviewSummaryState;
+}
+
+export interface IBookReviewsProps {
     apiBookId: string;
-    onReviewsChanged: () => void;
+    summary: IReviewSummaryResource;
 }
 
 export interface IUseMyReviewParams {
@@ -45,9 +71,21 @@ export interface IUseReviewLikeParams extends IReviewUpdateHandlers {
 
 export type IReviewCardProps = IUseReviewLikeParams;
 
-export interface ICommunityReviewsProps extends IReviewUpdateHandlers {
+export interface IReviewsSortByProps {
+    sort: ReviewSort;
+    onSortChange: (sort: ReviewSort) => void;
+}
+
+export interface ICommunityReviewsHeaderProps {
+    filters: IReviewFilters;
+}
+
+export interface ICommunityReviewsProps
+    extends IReviewUpdateHandlers,
+        ICommunityReviewsHeaderProps {
     reviews: IReviewListItem[];
-    isLoading: boolean;
+    isInitialLoad: boolean;
+    isRefreshing: boolean;
     isLoadingMore: boolean;
     error: string | null;
     hasMore: boolean;

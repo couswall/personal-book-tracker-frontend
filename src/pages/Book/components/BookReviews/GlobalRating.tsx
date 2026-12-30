@@ -1,9 +1,8 @@
-import {BaseContainer, FlexContainer, RatingStars, Text} from '@components/index';
-import * as S from '@pages/Book/components/BookReviews/bookReviews.styled';
-import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {BaseContainer, FlexContainer, LoadingSpinner, Text} from '@components/index';
+import {RatingSummary} from '@pages/Book/components/BookReviews/RatingSummary';
 import {IGlobalRatingProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const GlobalRating = ({averageRating, reviewCount}: IGlobalRatingProps) => (
+export const GlobalRating = ({summaryState, ...ratingFilter}: IGlobalRatingProps) => (
     <BaseContainer as="section">
         <BaseContainer
             backgroundColorVariant="secondary"
@@ -12,25 +11,18 @@ export const GlobalRating = ({averageRating, reviewCount}: IGlobalRatingProps) =
             $lgPadding="1.5rem"
             $border="1px solid"
         >
-            {reviewCount === 0 ? (
-                <Text variant="muted" weight="medium">
-                    {BOOK_REVIEWS_TEXTS.NO_REVIEWS_YET}
-                </Text>
-            ) : (
-                <FlexContainer
-                    $alignItems="center"
-                    $gap="1.5rem"
-                    $flexWrap="wrap"
-                    $backgroundColor="inherit"
-                >
-                    <S.BigScoreValue>{averageRating.toFixed(1)}</S.BigScoreValue>
-                    <BaseContainer $backgroundColor="inherit">
-                        <RatingStars rating={averageRating} size="1.125rem" />
-                        <Text variant="muted" size="sm" weight="medium" $marginTop="0.5rem">
-                            {BOOK_REVIEWS_TEXTS.TOTAL_REVIEWS(reviewCount)}
-                        </Text>
-                    </BaseContainer>
+            {summaryState.status === 'loading' && (
+                <FlexContainer $justifyContent="center" $backgroundColor="inherit">
+                    <LoadingSpinner $width="32px" />
                 </FlexContainer>
+            )}
+            {summaryState.status === 'error' && (
+                <Text variant="error" size="sm" role="alert">
+                    {summaryState.message}
+                </Text>
+            )}
+            {summaryState.status === 'ready' && (
+                <RatingSummary summary={summaryState.summary} {...ratingFilter} />
             )}
         </BaseContainer>
     </BaseContainer>

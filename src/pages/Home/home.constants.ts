@@ -1,12 +1,12 @@
 import {BookshelfType} from '@pages/Book/book.interfaces';
 import {privateRoutes} from '@routes/routes';
+import {pluralize} from '@helpers/pluralize';
 
 export const getBookDetailPath = (apiBookId: string): string =>
     privateRoutes.book.replace(':id', encodeURIComponent(apiBookId));
 
 /** "1 book", "3 books". */
-export const pluralizeBooks = (count: number): string =>
-    `${count} ${count === 1 ? 'book' : 'books'}`;
+export const pluralizeBooks = (count: number): string => pluralize(count, 'book');
 
 export const HOME_TEXTS = {
     CURRENTLY_READING_TITLE: 'Currently Reading',

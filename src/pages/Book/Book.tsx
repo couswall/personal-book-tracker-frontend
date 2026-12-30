@@ -18,11 +18,20 @@ import {getBookById} from '@store/index';
 import {getBookshelvesWithStatus} from '@pages/Book/book.api';
 import {IBookshelfWithStatus, IRead} from '@pages/Book/book.interfaces';
 import {BOOK_TEXTS} from '@pages/Book/book.constants';
+import {useReviewSummary} from '@pages/Book/components/BookReviews/useReviewSummary';
+import {getAverageRating} from '@pages/Book/components/BookReviews/bookReviews.utils';
 
+// Keyed by id so that opening another book starts every piece of page state from scratch.
 export const Book = () => {
     const {id} = useParams();
+    if (!id) return <NoBookFound />;
+    return <BookPage key={id} id={id} />;
+};
+
+const BookPage = ({id}: {id: string}) => {
     const dispatch: AppDispatch = useDispatch();
     const {book, loading} = useSelector((state: RootState) => state.getBookById);
+    const reviewSummary = useReviewSummary(id);
     const [showMoreDescription, setShowMoreDescription] = useState<boolean>(false);
     const [showAddToBookshelfModal, setShowAddToBookshelfModal] = useState<boolean>(false);
     const [showUpdateProgressModal, setShowUpdateProgressModal] = useState<boolean>(false);
@@ -31,17 +40,12 @@ export const Book = () => {
 
     const selectedBookshelf = bookshelves.find((shelf) => shelf.isSelected);
 
-    const handleRefresh = useCallback(() => {
-        if (!id) return Promise.resolve();
-        return getBookshelvesWithStatus({apiBookId: id, setBookshelves, setReads});
-    }, [id]);
-
-    const refreshBook = useCallback(() => {
-        if (id) dispatch(getBookById({id, silent: true}));
-    }, [id, dispatch]);
+    const handleRefresh = useCallback(
+        () => getBookshelvesWithStatus({apiBookId: id, setBookshelves, setReads}),
+        [id]
+    );
 
     useEffect(() => {
-        if (!id) return;
         dispatch(getBookById({id}));
         getBookshelvesWithStatus({apiBookId: id, setBookshelves, setReads});
     }, [id, dispatch]);
@@ -54,12 +58,13 @@ export const Book = () => {
         );
     }
 
-    if (!book || !id) return <NoBookFound />;
+    if (!book) return <NoBookFound />;
 
     return (
         <S.LayoutContainer>
             <BookTopSection
                 book={book}
+                averageRating={getAverageRating(reviewSummary.summaryState, book.averageRating)}
                 isOwned={bookshelves.some((shelf) => shelf.isSelected)}
                 onOpenAddToBookshelfModal={() => setShowAddToBookshelfModal(true)}
                 onUpdateProgress={() => setShowUpdateProgressModal(true)}
@@ -112,12 +117,7 @@ export const Book = () => {
                         )}
                     </BaseContainer>
 
-                    <BookReviews
-                        apiBookId={id}
-                        averageRating={book.averageRating}
-                        reviewCount={book.reviewCount}
-                        onReviewsChanged={refreshBook}
-                    />
+                    <BookReviews apiBookId={id} summary={reviewSummary} />
                 </FlexContainer>
 
                 <BaseContainer $gridColumn="span 4 / span 4" $lgGridColumn="unset">

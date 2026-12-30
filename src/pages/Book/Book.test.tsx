@@ -43,6 +43,17 @@ const mockGetBookById = (status: number, data: IBook | null = book) =>
         )
     );
 
+const mockGetReviewSummary = (total: number, averageRating: number) =>
+    server.use(
+        http.get(`${apiUrl}${urlWeb.getReviewSummary.replace(':apiBookId', bookId)}`, () =>
+            HttpResponse.json({
+                success: true,
+                message: '',
+                data: {summary: {total, averageRating, breakdown: []}},
+            })
+        )
+    );
+
 const mockGetBookshelvesWithStatus = (bookshelves: IBookshelfWithStatus[]) =>
     server.use(
         http.get(`${apiUrl}${urlWeb.getBookshelvesWithStatus.replace(':apiBookId', bookId)}`, () =>
@@ -94,8 +105,9 @@ describe('Book', () => {
         ).toBeInTheDocument();
     }, 15000);
 
-    it('shows the rating summary from the book', async () => {
+    it('shows the rating summary', async () => {
         mockGetBookById(200);
+        mockGetReviewSummary(900, 4.8);
         mockGetBookshelvesWithStatus([]);
 
         renderBookPage();
@@ -106,8 +118,23 @@ describe('Book', () => {
         expect(screen.getAllByText('4.8')).toHaveLength(2);
     }, 15000);
 
+    it('shows the live average at the top once the summary arrives', async () => {
+        mockGetBookById(200, {...book, averageRating: 4.8});
+        mockGetReviewSummary(901, 4.2);
+        mockGetBookshelvesWithStatus([]);
+
+        renderBookPage();
+
+        expect(
+            await screen.findByText(BOOK_REVIEWS_TEXTS.TOTAL_REVIEWS(901), {}, {timeout: 10000})
+        ).toBeInTheDocument();
+        expect(screen.getAllByText('4.2')).toHaveLength(2);
+        expect(screen.queryByText('4.8')).not.toBeInTheDocument();
+    }, 15000);
+
     it('shows "No reviews yet" when the book has no reviews', async () => {
         mockGetBookById(200, {...book, averageRating: 0, reviewCount: 0});
+        mockGetReviewSummary(0, 0);
         mockGetBookshelvesWithStatus([]);
 
         renderBookPage();

@@ -3,6 +3,7 @@ import {BookshelfType} from '@pages/Book/book.interfaces';
 
 export interface IBookTopSectionProps {
     book: IBook;
+    averageRating: number;
     isOwned: boolean;
     onOpenAddToBookshelfModal: () => void;
     onUpdateProgress?: () => void;

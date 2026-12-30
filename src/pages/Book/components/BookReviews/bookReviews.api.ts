@@ -10,6 +10,8 @@ import {
     IReviewComment,
     IReviewCommentListItem,
     IReviewListItem,
+    IReviewListParams,
+    IReviewSummary,
     IUpdateReviewBody,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
@@ -31,13 +33,20 @@ export const createReview = async (body: ICreateReviewBody): Promise<IReviewList
 
 export const getBookReviews = async (
     apiBookId: string,
-    params: IPageParams
+    params: IReviewListParams
 ): Promise<IPage<IReviewListItem>> => {
     const response = await createPrivateClient().get<
         IApiResponse<{reviews: IPage<IReviewListItem>}>,
-        IPageParams
+        IReviewListParams
     >(withBookId(urlWeb.getBookReviews, apiBookId), {params});
     return response.data.reviews;
+};
+
+export const getReviewSummary = async (apiBookId: string): Promise<IReviewSummary> => {
+    const response = await createPrivateClient().get<IApiResponse<{summary: IReviewSummary}>>(
+        withBookId(urlWeb.getReviewSummary, apiBookId)
+    );
+    return response.data.summary;
 };
 
 export const getMyReview = async (apiBookId: string): Promise<IReviewListItem | null> => {

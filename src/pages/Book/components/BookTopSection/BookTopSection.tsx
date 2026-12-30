@@ -8,6 +8,7 @@ import {BOOK_TOP_SECTION_TEXTS} from '@pages/Book/components/BookTopSection/book
 
 export const BookTopSection: React.FC<IBookTopSectionProps> = ({
     book,
+    averageRating,
     onOpenAddToBookshelfModal,
     onUpdateProgress,
     isOwned,
@@ -82,9 +83,9 @@ export const BookTopSection: React.FC<IBookTopSectionProps> = ({
                         {BOOK_TOP_SECTION_TEXTS.GLOBAL_RATING}
                     </Text>
                     <FlexContainer $alignItems="center" $gap="0.5rem">
-                        <RatingStars rating={book.averageRating} size="1.125rem" />
+                        <RatingStars rating={averageRating} size="1.125rem" />
                         <Text weight="medium">
-                            {book.averageRating || BOOK_TOP_SECTION_TEXTS.NO_RATING}
+                            {averageRating || BOOK_TOP_SECTION_TEXTS.NO_RATING}
                         </Text>
                     </FlexContainer>
                 </FlexContainer>

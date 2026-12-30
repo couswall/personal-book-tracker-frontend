@@ -1,36 +1,34 @@
-import {
-    BaseContainer,
-    Button,
-    FlexContainer,
-    LoadingSpinner,
-    Text,
-    TitleH4,
-} from '@components/index';
+import {BaseContainer, Button, FlexContainer, LoadingSpinner, Text} from '@components/index';
 import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
+import {getEmptyReviewsText} from '@pages/Book/components/BookReviews/bookReviews.utils';
 import {ReviewCard} from '@pages/Book/components/BookReviews/ReviewCard';
+import {CommunityReviewsHeader} from '@pages/Book/components/BookReviews/CommunityReviewsHeader';
 import {ICommunityReviewsProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
+import {ReviewsListBody} from '@pages/Book/components/BookReviews/bookReviews.styled';
 
 export const CommunityReviews = ({
     reviews,
-    isLoading,
+    isInitialLoad,
+    isRefreshing,
     isLoadingMore,
     error,
     hasMore,
+    filters,
     onLoadMore,
     onReviewChange,
     onReviewNotFound,
 }: ICommunityReviewsProps) => (
     <BaseContainer as="section">
-        <TitleH4 $marginBottom="2rem">{BOOK_REVIEWS_TEXTS.COMMUNITY_REVIEWS_TITLE}</TitleH4>
+        <CommunityReviewsHeader filters={filters} />
 
-        {isLoading ? (
+        {isInitialLoad ? (
             <FlexContainer $justifyContent="center">
                 <LoadingSpinner $width="32px" />
             </FlexContainer>
         ) : (
-            <>
+            <ReviewsListBody $isRefreshing={isRefreshing} aria-busy={isRefreshing}>
                 {reviews.length === 0 && !error && (
-                    <Text variant="muted">{BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS}</Text>
+                    <Text variant="muted">{getEmptyReviewsText(filters.rating)}</Text>
                 )}
 
                 <FlexContainer $flexDirection="column" $gap="1.5rem" $backgroundColor="inherit">
@@ -57,12 +55,13 @@ export const CommunityReviews = ({
                         $width="100%"
                         loading={isLoadingMore}
                         loadingText={BOOK_REVIEWS_TEXTS.LOADING_MORE}
+                        disabled={isRefreshing}
                         onClick={onLoadMore}
                     >
                         {BOOK_REVIEWS_TEXTS.LOAD_MORE_REVIEWS}
                     </Button>
                 )}
-            </>
+            </ReviewsListBody>
         )}
     </BaseContainer>
 );

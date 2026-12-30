@@ -3,6 +3,15 @@ import styled from 'styled-components';
 export * from '@pages/Book/components/BookReviews/reviewCard.styled';
 export * from '@pages/Book/components/BookReviews/reviewComments.styled';
 export * from '@pages/Book/components/BookReviews/reviewAvatar.styled';
+export * from '@pages/Book/components/BookReviews/globalRating.styled';
+
+/* ── Community Reviews ── */
+
+export const ReviewsListBody = styled.div<{$isRefreshing: boolean}>`
+    opacity: ${({$isRefreshing}) => ($isRefreshing ? 0.5 : 1)};
+    pointer-events: ${({$isRefreshing}) => ($isRefreshing ? 'none' : 'auto')};
+    transition: opacity 0.2s ease;
+`;
 
 /* ── Your Review ── */
 
@@ -80,62 +89,4 @@ export const ReviewActionBtn = styled.button<{$danger?: boolean}>`
     i {
         font-size: 1.125rem;
     }
-`;
-
-/* ── Global Rating ── */
-
-export const GlobalScoreCol = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid ${({theme}) => theme.colors.borderColor};
-
-    @media (min-width: ${({theme}) => theme.breakpoints.md ?? '768px'}) {
-        grid-column: span 4 / span 4;
-        align-items: flex-start;
-        text-align: left;
-        border-bottom: none;
-        padding-bottom: 0;
-        border-right: 1px solid ${({theme}) => theme.colors.borderColor};
-        padding-right: 2rem;
-    }
-`;
-
-export const BigScoreValue = styled.span`
-    font-size: 3rem;
-    font-weight: bold;
-    color: ${({theme}) => theme.colors.text.theme};
-    margin-bottom: 0.5rem;
-
-    @media (min-width: ${({theme}) => theme.breakpoints.lg ?? '1024px'}) {
-        font-size: 4.5rem;
-    }
-`;
-
-export const ProgressBarsCol = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-
-    @media (min-width: ${({theme}) => theme.breakpoints.md ?? '768px'}) {
-        grid-column: span 8 / span 8;
-    }
-`;
-
-export const ProgressBarTrack = styled.div`
-    flex-grow: 1;
-    height: 0.625rem;
-    background-color: ${({theme}) => theme.colors.borderColor};
-    border-radius: 2rem;
-    overflow: hidden;
-`;
-
-export const ProgressBarFill = styled.div<{$percentage: number; $opacity?: number}>`
-    height: 100%;
-    background-color: ${({theme}) => theme.colors.primaryColor};
-    width: ${({$percentage}) => $percentage}%;
-    border-radius: 2rem;
-    opacity: ${({$opacity}) => $opacity ?? 1};
 `;
