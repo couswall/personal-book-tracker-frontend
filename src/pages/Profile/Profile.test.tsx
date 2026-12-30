@@ -4,51 +4,24 @@ import userEvent from '@testing-library/user-event';
 import {delay, http, HttpResponse} from 'msw';
 import {apiUrl, urlWeb} from '@constants/apiEndpoints';
 import {AVATAR_IMAGES, AVATAR_KEYS, AvatarKey, DEFAULT_AVATAR} from '@constants/avatars';
-import {Profile} from '@pages/Profile/Profile';
 import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
+import {
+    createGate,
+    getCurrentAvatar,
+    jane,
+    profileUrl,
+    renderProfile,
+    respondWith,
+} from '@pages/Profile/profile.testUtils';
 import {getAvatarLabel} from '@pages/Profile/profile.utils';
 import {server} from '@src/testUtils/mswServer';
-import {renderWithProviders} from '@src/testUtils/renderWithProviders';
-import {authSlice} from '@store/auth/authSlice';
-import {AuthStatus, IUser} from '@store/auth/interfaces';
+import {IUser} from '@store/auth/interfaces';
 
-const jane: IUser = {
-    id: 1,
-    fullName: 'Jane Doe',
-    username: 'jane',
-    email: 'jane@test.com',
-    avatarKey: null,
-    avatarUrl: null,
-};
 const janeWithLuna: IUser = {...jane, avatarKey: 'luna'};
-const profileUrl = `${apiUrl}${urlWeb.getMyProfile}`;
 const avatarUrl = `${apiUrl}${urlWeb.avatar}`;
-
-const respondWith = (user: IUser) => HttpResponse.json({success: true, message: '', data: {user}});
-
-const createGate = () => {
-    let open = () => {};
-    const opened = new Promise<void>((resolve) => {
-        open = resolve;
-    });
-    return {open: () => open(), opened};
-};
-
-const renderProfile = (user: IUser = jane) =>
-    renderWithProviders(<Profile />, {
-        preloadedState: {
-            auth: {
-                ...authSlice.getInitialState(),
-                status: AuthStatus.Authenticated,
-                token: 'abc123',
-                user,
-            },
-        },
-    });
 
 const getOption = (key: AvatarKey) => screen.getByRole('button', {name: getAvatarLabel(key)});
 const getResetButton = () => screen.getByRole('button', {name: PROFILE_TEXTS.USE_DEFAULT});
-const getCurrentAvatar = () => screen.getByRole('img', {name: PROFILE_TEXTS.CURRENT_AVATAR_ALT});
 
 describe('Profile', () => {
     beforeEach(() => {

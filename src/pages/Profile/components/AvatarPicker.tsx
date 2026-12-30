@@ -1,14 +1,7 @@
-import {useId} from 'react';
-import {
-    BaseContainer,
-    Button,
-    FlexContainer,
-    GridContainer,
-    Text,
-    TitleH4,
-} from '@components/index';
+import {Button, FlexContainer, GridContainer, Text} from '@components/index';
 import {AVATAR_KEYS} from '@constants/avatars';
 import {AvatarOption} from '@pages/Profile/components/AvatarOption';
+import {ProfileSection} from '@pages/Profile/components/ProfileSection';
 import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {IAvatarPickerProps} from '@pages/Profile/profile.interfaces';
 
@@ -19,32 +12,17 @@ export const AvatarPicker = ({
     onSelect,
     onReset,
 }: IAvatarPickerProps) => {
-    const titleId = useId();
     const isSaving = pendingChange !== null;
     const isDefault = !user.avatarKey && !user.avatarUrl;
 
     return (
-        <FlexContainer
-            as="section"
-            aria-labelledby={titleId}
-            $flexDirection="column"
-            $gap="1.5rem"
-            $padding="1.5rem"
-            $border="1px solid"
-            $borderRadius="0.75rem"
-            backgroundColorVariant="secondary"
+        <ProfileSection
+            title={PROFILE_TEXTS.PICKER_TITLE}
+            description={PROFILE_TEXTS.PICKER_DESCRIPTION}
         >
-            <BaseContainer $backgroundColor="transparent">
-                <TitleH4 as="h2" id={titleId}>
-                    {PROFILE_TEXTS.PICKER_TITLE}
-                </TitleH4>
-                <Text size="sm" variant="muted">
-                    {PROFILE_TEXTS.PICKER_DESCRIPTION}
-                </Text>
-            </BaseContainer>
             <GridContainer
                 role="group"
-                aria-labelledby={titleId}
+                aria-label={PROFILE_TEXTS.PICKER_TITLE}
                 $templateColumns="repeat(auto-fill, minmax(88px, 1fr))"
                 $gap="1rem"
             >
@@ -78,6 +56,6 @@ export const AvatarPicker = ({
                     {PROFILE_TEXTS.USE_DEFAULT}
                 </Button>
             </FlexContainer>
-        </FlexContainer>
+        </ProfileSection>
     );
 };
