@@ -1,3 +1,4 @@
+import {pluralize} from '@helpers/pluralize';
 import {ReviewSort, StarRating} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
 export const BOOK_REVIEWS_TEXTS = {
@@ -18,11 +19,11 @@ export const BOOK_REVIEWS_TEXTS = {
     LOADING_MORE: 'Loading...',
     LOAD_MORE_REVIEWS: 'Load more reviews',
     NO_REVIEWS_YET: 'No reviews yet',
-    TOTAL_REVIEWS: (count: number) => `${count} ${count === 1 ? 'review' : 'reviews'}`,
+    TOTAL_REVIEWS: (count: number) => pluralize(count, 'review'),
     RATING_BREAKDOWN: 'Rating breakdown',
-    STARS: (stars: StarRating) => `${stars} ${stars === 1 ? 'star' : 'stars'}`,
+    STARS: (stars: StarRating) => pluralize(stars, 'star'),
     FILTER_BY_STARS: (stars: StarRating, count: number) =>
-        `Show ${stars}-star reviews (${count} ${count === 1 ? 'review' : 'reviews'})`,
+        `Show ${stars}-star reviews (${pluralize(count, 'review')})`,
 };
 
 export const REVIEW_TEXT_ID = 'my-review-text';
@@ -38,7 +39,7 @@ export const MY_REVIEW_TEXTS = {
     SUBMIT_EDIT: 'Save changes',
     SAVING: 'Saving...',
     CANCEL: 'Cancel',
-    RATED: (rating: number) => `You rated it ${rating} ${rating === 1 ? 'star' : 'stars'}`,
+    RATED: (rating: number) => `You rated it ${pluralize(rating, 'star')}`,
     WRITTEN_ON: (date: string) => `Written on ${date}`,
     EDITED_ON: (date: string) => `Edited on ${date}`,
     DELETE_CONFIRM: 'Delete your review? Its likes and comments will be deleted too.',

@@ -14,7 +14,11 @@ import {
     renderBookReviews,
     resetReviewsApiMocks,
 } from '@pages/Book/components/BookReviews/bookReviews.testUtils';
-import {StarRating} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+import {
+    IPage,
+    IReviewListItem,
+    StarRating,
+} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
 vi.mock('@pages/Book/components/BookReviews/bookReviews.api');
 
@@ -105,6 +109,25 @@ describe('Sorting and filtering community reviews', () => {
         ).toBeInTheDocument();
         expect(screen.queryByText(BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS)).not.toBeInTheDocument();
         expect(screen.queryByRole('article')).not.toBeInTheDocument();
+    });
+
+    it('keeps the list section in place while switching away from an empty star level', async () => {
+        let answerSecondLevel: (page: IPage<IReviewListItem>) => void = () => undefined;
+        api.getBookReviews
+            .mockResolvedValueOnce(makePage(makeReviews(1, 2)))
+            .mockResolvedValueOnce(makePage([]))
+            .mockReturnValueOnce(new Promise((resolve) => (answerSecondLevel = resolve)));
+        const {user, container} = renderBookReviews();
+        await screen.findByText('Review 1');
+        await user.click(bar(2, 0));
+        await screen.findByText(BOOK_REVIEWS_TEXTS.NO_FILTERED_REVIEWS(2));
+
+        await user.click(bar(1, 1));
+
+        // Dimmed and busy, not swapped for the first-load spinner.
+        expect(container.querySelector('[aria-busy="true"]')).toBeInTheDocument();
+        answerSecondLevel(makePage([makeReview(9)]));
+        expect(await screen.findByText('Review 9')).toBeInTheDocument();
     });
 
     it('updates the like count in place under "Most liked" without re-sorting', async () => {

@@ -2,7 +2,7 @@ import {BaseContainer, FlexContainer, LoadingSpinner, Text} from '@components/in
 import {RatingSummary} from '@pages/Book/components/BookReviews/RatingSummary';
 import {IGlobalRatingProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const GlobalRating = ({summaryState, filters}: IGlobalRatingProps) => (
+export const GlobalRating = ({summaryState, ...ratingFilter}: IGlobalRatingProps) => (
     <BaseContainer as="section">
         <BaseContainer
             backgroundColorVariant="secondary"
@@ -22,7 +22,7 @@ export const GlobalRating = ({summaryState, filters}: IGlobalRatingProps) => (
                 </Text>
             )}
             {summaryState.status === 'ready' && (
-                <RatingSummary summary={summaryState.summary} filters={filters} />
+                <RatingSummary summary={summaryState.summary} {...ratingFilter} />
             )}
         </BaseContainer>
     </BaseContainer>

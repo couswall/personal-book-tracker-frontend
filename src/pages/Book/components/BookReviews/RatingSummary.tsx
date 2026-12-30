@@ -4,7 +4,7 @@ import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews
 import {RatingBreakdown} from '@pages/Book/components/BookReviews/RatingBreakdown';
 import {IRatingSummaryProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const RatingSummary = ({summary, filters}: IRatingSummaryProps) => (
+export const RatingSummary = ({summary, ...ratingFilter}: IRatingSummaryProps) => (
     <S.RatingGrid>
         <S.GlobalScoreCol>
             {summary.total === 0 ? (
@@ -21,6 +21,6 @@ export const RatingSummary = ({summary, filters}: IRatingSummaryProps) => (
                 </>
             )}
         </S.GlobalScoreCol>
-        <RatingBreakdown summary={summary} filters={filters} />
+        <RatingBreakdown summary={summary} {...ratingFilter} />
     </S.RatingGrid>
 );

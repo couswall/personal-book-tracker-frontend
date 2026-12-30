@@ -140,7 +140,7 @@ describe('CommunityReviews', () => {
             .mockResolvedValueOnce(makePage([makeReview(1)]))
             .mockResolvedValueOnce(makePage([myReview, makeReview(1)]));
         api.createReview.mockResolvedValue(myReview);
-        const {user, pickRating, onReviewsChanged} = renderBookReviews();
+        const {user, pickRating} = renderBookReviews();
 
         await screen.findByText('Review 1');
         pickRating(4);
@@ -149,6 +149,5 @@ describe('CommunityReviews', () => {
         await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2));
         expect(screen.getByText('me')).toBeInTheDocument();
         expect(api.getBookReviews).toHaveBeenCalledTimes(2);
-        expect(onReviewsChanged).toHaveBeenCalledTimes(1);
     });
 });

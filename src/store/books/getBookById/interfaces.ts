@@ -16,7 +16,6 @@ export interface IBook {
 
 export interface IGetBookByIdParams {
     id: string;
-    silent?: boolean;
 }
 
 export interface IGetBookByIdInitialState {

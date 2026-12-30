@@ -118,6 +118,20 @@ describe('Book', () => {
         expect(screen.getAllByText('4.8')).toHaveLength(2);
     }, 15000);
 
+    it('shows the live average at the top once the summary arrives', async () => {
+        mockGetBookById(200, {...book, averageRating: 4.8});
+        mockGetReviewSummary(901, 4.2);
+        mockGetBookshelvesWithStatus([]);
+
+        renderBookPage();
+
+        expect(
+            await screen.findByText(BOOK_REVIEWS_TEXTS.TOTAL_REVIEWS(901), {}, {timeout: 10000})
+        ).toBeInTheDocument();
+        expect(screen.getAllByText('4.2')).toHaveLength(2);
+        expect(screen.queryByText('4.8')).not.toBeInTheDocument();
+    }, 15000);
+
     it('shows "No reviews yet" when the book has no reviews', async () => {
         mockGetBookById(200, {...book, averageRating: 0, reviewCount: 0});
         mockGetReviewSummary(0, 0);

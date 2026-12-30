@@ -70,12 +70,6 @@ export interface IReviewListFilters {
 
 export type IReviewListParams = IPageParams & IReviewListFilters;
 
-export interface IReviewFilters extends IReviewListFilters {
-    setSort: (sort: ReviewSort) => void;
-    toggleRating: (stars: StarRating) => void;
-    clearRating: () => void;
-}
-
 export interface IRatingBreakdownItem {
     stars: StarRating;
     count: number;

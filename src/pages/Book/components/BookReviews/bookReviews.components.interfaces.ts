@@ -1,31 +1,44 @@
 import {UseFormRegisterReturn} from 'react-hook-form';
 import {
-    IReviewFilters,
+    IReviewListFilters,
     IReviewListItem,
     IReviewSummary,
     IReviewUpdateHandlers,
     ReviewSort,
     ReviewSummaryState,
+    StarRating,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {IReviewFormValues} from '@pages/Book/components/BookReviews/reviewForm.schema';
 
-interface IWithFilters {
-    filters: IReviewFilters;
+export interface IReviewFilters extends IReviewListFilters {
+    setSort: (sort: ReviewSort) => void;
+    toggleRating: (stars: StarRating) => void;
+    clearRating: () => void;
 }
 
-export interface IRatingBreakdownProps extends IWithFilters {
+export interface IReviewSummaryResource {
+    summaryState: ReviewSummaryState;
+    refreshSummary: () => Promise<void>;
+}
+
+interface IRatingFilterProps {
+    selectedRating?: StarRating;
+    onToggleRating: (stars: StarRating) => void;
+}
+
+export interface IRatingBreakdownProps extends IRatingFilterProps {
     summary: IReviewSummary;
 }
 
 export type IRatingSummaryProps = IRatingBreakdownProps;
 
-export interface IGlobalRatingProps extends IWithFilters {
+export interface IGlobalRatingProps extends IRatingFilterProps {
     summaryState: ReviewSummaryState;
 }
 
 export interface IBookReviewsProps {
     apiBookId: string;
-    onReviewsChanged: () => void;
+    summary: IReviewSummaryResource;
 }
 
 export interface IUseMyReviewParams {
@@ -63,11 +76,16 @@ export interface IReviewsSortByProps {
     onSortChange: (sort: ReviewSort) => void;
 }
 
-export type ICommunityReviewsHeaderProps = IWithFilters;
+export interface ICommunityReviewsHeaderProps {
+    filters: IReviewFilters;
+}
 
-export interface ICommunityReviewsProps extends IReviewUpdateHandlers, IWithFilters {
+export interface ICommunityReviewsProps
+    extends IReviewUpdateHandlers,
+        ICommunityReviewsHeaderProps {
     reviews: IReviewListItem[];
-    isLoading: boolean;
+    isInitialLoad: boolean;
+    isRefreshing: boolean;
     isLoadingMore: boolean;
     error: string | null;
     hasMore: boolean;

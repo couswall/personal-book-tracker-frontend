@@ -5,15 +5,17 @@ import {GlobalRating} from '@pages/Book/components/BookReviews/GlobalRating';
 import {CommunityReviews} from '@pages/Book/components/BookReviews/CommunityReviews';
 import {useBookReviews} from '@pages/Book/components/BookReviews/useBookReviews';
 import {useReviewFilters} from '@pages/Book/components/BookReviews/useReviewFilters';
-import {useReviewSummary} from '@pages/Book/components/BookReviews/useReviewSummary';
 import {IBookReviewsProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const BookReviews = ({apiBookId, onReviewsChanged}: IBookReviewsProps) => {
+export const BookReviews = ({
+    apiBookId,
+    summary: {summaryState, refreshSummary},
+}: IBookReviewsProps) => {
     const filters = useReviewFilters();
-    const {summaryState, refreshSummary} = useReviewSummary(apiBookId);
     const {
         reviews,
-        isLoading,
+        isInitialLoad,
+        isRefreshing,
         isLoadingMore,
         error,
         hasMore,
@@ -24,18 +26,22 @@ export const BookReviews = ({apiBookId, onReviewsChanged}: IBookReviewsProps) =>
     } = useBookReviews(apiBookId, filters);
 
     const handleMyReviewChanged = useCallback(() => {
-        onReviewsChanged();
         refreshSummary();
         refresh();
-    }, [onReviewsChanged, refreshSummary, refresh]);
+    }, [refreshSummary, refresh]);
 
     return (
         <FlexContainer $flexDirection="column" $gap="3rem" $marginTop="3rem">
-            <GlobalRating summaryState={summaryState} filters={filters} />
+            <GlobalRating
+                summaryState={summaryState}
+                selectedRating={filters.rating}
+                onToggleRating={filters.toggleRating}
+            />
             <YourReview apiBookId={apiBookId} onReviewChanged={handleMyReviewChanged} />
             <CommunityReviews
                 reviews={reviews}
-                isLoading={isLoading}
+                isInitialLoad={isInitialLoad}
+                isRefreshing={isRefreshing}
                 isLoadingMore={isLoadingMore}
                 error={error}
                 hasMore={hasMore}

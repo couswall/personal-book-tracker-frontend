@@ -20,8 +20,8 @@ export const getBookByIdSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            .addCase(getBookById.pending, (state, action) => {
-                if (!action.meta.arg.silent) state.loading = true;
+            .addCase(getBookById.pending, (state) => {
+                state.loading = true;
                 state.error = undefined;
             })
             .addCase(getBookById.fulfilled, (state, action: PayloadAction<IBook | undefined>) => {

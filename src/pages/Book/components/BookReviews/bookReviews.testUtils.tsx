@@ -1,7 +1,7 @@
 import {vi} from 'vitest';
 import {fireEvent} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {BookReviews} from '@pages/Book/components/BookReviews/BookReviews';
+import {BookReviewsWithSummary} from '@pages/Book/components/BookReviews/BookReviewsWithSummary.testHarness';
 import {renderWithProviders} from '@src/testUtils/renderWithProviders';
 import {authSlice} from '@store/index';
 import * as reviewsApi from '@pages/Book/components/BookReviews/bookReviews.api';
@@ -77,20 +77,16 @@ export const resetReviewsApiMocks = () => {
 };
 
 export const renderBookReviews = () => {
-    const onReviewsChanged = vi.fn();
     const authState = authSlice.getInitialState();
-    const view = renderWithProviders(
-        <BookReviews apiBookId={API_BOOK_ID} onReviewsChanged={onReviewsChanged} />,
-        {
-            preloadedState: {
-                auth: {...authState, user: {...authState.user, id: CURRENT_USER_ID}},
-            },
-        }
-    );
+    const view = renderWithProviders(<BookReviewsWithSummary apiBookId={API_BOOK_ID} />, {
+        preloadedState: {
+            auth: {...authState, user: {...authState.user, id: CURRENT_USER_ID}},
+        },
+    });
     const pickRating = (rating: number) => {
         const target = view.container.querySelector(`[data-rating="${rating}"]`);
         if (!target) throw new Error(`No hit area for ${rating}`);
         fireEvent.click(target);
     };
-    return {...view, user: userEvent.setup(), pickRating, onReviewsChanged};
+    return {...view, user: userEvent.setup(), pickRating};
 };

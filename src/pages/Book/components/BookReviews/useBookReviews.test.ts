@@ -32,7 +32,7 @@ describe('useBookReviews', () => {
         api.getBookReviews.mockResolvedValue(makePage(makeReviews(1, 2)));
         const {result} = renderReviewsHook({rating: 4, sort: 'most_liked'});
 
-        await waitFor(() => expect(result.current.isLoading).toBe(false));
+        await waitFor(() => expect(result.current.isInitialLoad).toBe(false));
         expect(api.getBookReviews).toHaveBeenCalledWith(API_BOOK_ID, {
             page: 1,
             limit: REVIEWS_PAGE_LIMIT,

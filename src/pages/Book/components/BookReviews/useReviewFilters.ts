@@ -1,10 +1,7 @@
 import {useCallback, useState} from 'react';
 import {DEFAULT_REVIEW_SORT} from '@pages/Book/components/BookReviews/bookReviews.constants';
-import {
-    IReviewFilters,
-    ReviewSort,
-    StarRating,
-} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+import {ReviewSort, StarRating} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+import {IReviewFilters} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
 export const useReviewFilters = (): IReviewFilters => {
     const [rating, setRating] = useState<StarRating>();

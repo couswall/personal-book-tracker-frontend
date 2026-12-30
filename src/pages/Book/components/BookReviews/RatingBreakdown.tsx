@@ -4,16 +4,20 @@ import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews
 import {getBarPercentage} from '@pages/Book/components/BookReviews/bookReviews.utils';
 import {IRatingBreakdownProps} from '@pages/Book/components/BookReviews/bookReviews.components.interfaces';
 
-export const RatingBreakdown = ({summary: {breakdown, total}, filters}: IRatingBreakdownProps) => (
+export const RatingBreakdown = ({
+    summary: {breakdown, total},
+    selectedRating,
+    onToggleRating,
+}: IRatingBreakdownProps) => (
     <S.ProgressBarsCol role="group" aria-label={BOOK_REVIEWS_TEXTS.RATING_BREAKDOWN}>
         {breakdown.map(({stars, count}) => (
             <S.RatingBarButton
                 key={stars}
                 type="button"
-                $active={stars === filters.rating}
-                aria-pressed={stars === filters.rating}
+                $active={stars === selectedRating}
+                aria-pressed={stars === selectedRating}
                 aria-label={BOOK_REVIEWS_TEXTS.FILTER_BY_STARS(stars, count)}
-                onClick={() => filters.toggleRating(stars)}
+                onClick={() => onToggleRating(stars)}
             >
                 <Text
                     size="sm"

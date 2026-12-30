@@ -1,7 +1,10 @@
 import {isApiErrorWithMessage, isApiErrorWithStatus} from '@api/apiError';
 import {API_ERROR_MSGS, GENERAL_ERROR_MSGS} from '@constants/errorMessages';
 import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
-import {StarRating} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
+import {
+    ReviewSummaryState,
+    StarRating,
+} from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 
 export const getErrorMessage = (error: unknown): string =>
     error instanceof Error ? error.message : GENERAL_ERROR_MSGS.SOMETHING_WENT_WRONG;
@@ -46,6 +49,10 @@ export const getEmptyReviewsText = (rating: StarRating | undefined): string =>
     rating === undefined
         ? BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS
         : BOOK_REVIEWS_TEXTS.NO_FILTERED_REVIEWS(rating);
+
+/** The live summary's average once it has loaded; until then, the one the book came with. */
+export const getAverageRating = (summaryState: ReviewSummaryState, bookAverage: number): number =>
+    summaryState.status === 'ready' ? summaryState.summary.averageRating : bookAverage;
 
 export const getNextPage = (loadedCount: number, pageLimit: number): number =>
     Math.floor(loadedCount / pageLimit) + 1;
