@@ -138,6 +138,9 @@ describe('AvatarUpload', () => {
             expect(await screen.findByRole('alert')).toHaveTextContent(message);
             expect(queryPreview()).toBeInTheDocument();
             expect(getButton(PROFILE_TEXTS.SAVE_PHOTO)).toHaveFocus();
+            expect(screen.getByRole('region', {name: PROFILE_TEXTS.UPLOAD_TITLE})).toContainElement(
+                screen.getByRole('alert')
+            );
 
             await userEvent.click(getButton(PROFILE_TEXTS.SAVE_PHOTO));
             await waitFor(() => expect(queryPreview()).not.toBeInTheDocument());

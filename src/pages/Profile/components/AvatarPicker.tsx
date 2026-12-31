@@ -1,19 +1,25 @@
+import {useState} from 'react';
 import {Button, FlexContainer, GridContainer, Text} from '@components/index';
 import {AVATAR_KEYS} from '@constants/avatars';
+import {getErrorMessage} from '@helpers/getErrorMessage';
 import {AvatarOption} from '@pages/Profile/components/AvatarOption';
 import {ProfileSection} from '@pages/Profile/components/ProfileSection';
 import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {IAvatarPickerProps} from '@pages/Profile/profile.interfaces';
 
-export const AvatarPicker = ({
-    user,
-    pendingChange,
-    error,
-    onSelect,
-    onReset,
-}: IAvatarPickerProps) => {
+export const AvatarPicker = ({user, pendingChange, onSelect, onReset}: IAvatarPickerProps) => {
+    const [error, setError] = useState<string | null>(null);
     const isSaving = pendingChange !== null;
     const isDefault = !user.avatarKey && !user.avatarUrl;
+
+    const save = async (request: () => Promise<void>) => {
+        setError(null);
+        try {
+            await request();
+        } catch (saveError) {
+            setError(getErrorMessage(saveError));
+        }
+    };
 
     return (
         <ProfileSection
@@ -33,7 +39,7 @@ export const AvatarPicker = ({
                         isSelected={user.avatarKey === key}
                         isSaving={pendingChange === key}
                         isDisabled={isSaving}
-                        onSelect={onSelect}
+                        onSelect={(avatarKey) => save(() => onSelect(avatarKey))}
                     />
                 ))}
             </GridContainer>
@@ -51,7 +57,7 @@ export const AvatarPicker = ({
                     aria-disabled={isDefault || isSaving}
                     loading={pendingChange === 'default'}
                     loadingText={PROFILE_TEXTS.SAVING}
-                    onClick={onReset}
+                    onClick={() => save(onReset)}
                 >
                     {PROFILE_TEXTS.USE_DEFAULT}
                 </Button>

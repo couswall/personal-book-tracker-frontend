@@ -4,11 +4,6 @@ import {IUser} from '@store/auth/interfaces';
 
 export type AvatarChange = AvatarKey | 'default' | 'upload';
 
-export interface IAvatarError {
-    change: AvatarChange;
-    message: string;
-}
-
 export interface IPhotoPreview {
     file: File;
     url: string;
@@ -23,16 +18,13 @@ export interface IProfileSectionProps {
 export interface IAvatarPickerProps {
     user: IUser;
     pendingChange: AvatarChange | null;
-    error: string | null;
-    onSelect: (key: AvatarKey) => void;
-    onReset: () => void;
+    onSelect: (key: AvatarKey) => Promise<void>;
+    onReset: () => Promise<void>;
 }
 
 export interface IAvatarUploadProps {
     pendingChange: AvatarChange | null;
-    error: string | null;
-    onUpload: (file: File) => Promise<boolean>;
-    onClearError: () => void;
+    onUpload: (file: File) => Promise<void>;
 }
 
 export interface IAvatarOptionProps {

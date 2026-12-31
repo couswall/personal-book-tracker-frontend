@@ -1,32 +1,25 @@
 import {ChangeEvent, useRef} from 'react';
 import {Button, FlexContainer, Image, Text} from '@components/index';
 import {AVATAR_UPLOAD} from '@constants/avatars';
+import {getErrorMessage} from '@helpers/getErrorMessage';
 import {ProfileSection} from '@pages/Profile/components/ProfileSection';
 import {usePhotoPreview} from '@pages/Profile/hooks/usePhotoPreview';
 import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {IAvatarUploadProps} from '@pages/Profile/profile.interfaces';
 
-export const AvatarUpload = ({
-    pendingChange,
-    error: uploadError,
-    onUpload,
-    onClearError,
-}: IAvatarUploadProps) => {
+export const AvatarUpload = ({pendingChange, onUpload}: IAvatarUploadProps) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const chooseRef = useRef<HTMLButtonElement>(null);
     const actionsRef = useRef<HTMLDivElement>(null);
-    const {photo, error: photoError, choose, clear, rejectUnreadable} = usePhotoPreview();
+    const {photo, error, setError, choose, clear, rejectUnreadable} = usePhotoPreview();
     const isSaving = pendingChange !== null;
     const isUploading = pendingChange === 'upload';
-    const error = photoError ?? uploadError;
 
     const handleFileChange = ({target}: ChangeEvent<HTMLInputElement>) => {
         const file = target.files?.[0];
         // Without this, choosing the same file again would not fire a change event.
         target.value = '';
-        if (!file) return;
-        onClearError();
-        choose(file);
+        if (file) choose(file);
     };
 
     const closePreview = () => {
@@ -37,12 +30,13 @@ export const AvatarUpload = ({
 
     const handleSave = async () => {
         if (!photo) return;
-        if (await onUpload(photo.file)) closePreview();
-    };
-
-    const handleCancel = () => {
-        onClearError();
-        closePreview();
+        setError(null);
+        try {
+            await onUpload(photo.file);
+            closePreview();
+        } catch (uploadError) {
+            setError(getErrorMessage(uploadError));
+        }
     };
 
     return (
@@ -104,7 +98,7 @@ export const AvatarUpload = ({
                             size="sm"
                             $disabledBackGC="transparent"
                             aria-disabled={isUploading}
-                            onClick={handleCancel}
+                            onClick={closePreview}
                         >
                             {PROFILE_TEXTS.CANCEL}
                         </Button>

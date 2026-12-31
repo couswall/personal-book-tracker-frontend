@@ -9,9 +9,7 @@ import {RootState} from '@store/store';
 
 export const Profile = () => {
     const user = useSelector((state: RootState) => state.auth.user);
-    const {pendingChange, error, select, upload, reset, clearError} = useAvatar();
-    const isUploadError = error?.change === 'upload';
-    const message = error?.message ?? null;
+    const {pendingChange, select, upload, reset} = useAvatar();
 
     return (
         <Container as="main" maxWidthVariant="lg" $padding="3rem" $lgPadding="2rem 1rem">
@@ -21,16 +19,10 @@ export const Profile = () => {
                 <AvatarPicker
                     user={user}
                     pendingChange={pendingChange}
-                    error={isUploadError ? null : message}
                     onSelect={select}
                     onReset={reset}
                 />
-                <AvatarUpload
-                    pendingChange={pendingChange}
-                    error={isUploadError ? message : null}
-                    onUpload={upload}
-                    onClearError={clearError}
-                />
+                <AvatarUpload pendingChange={pendingChange} onUpload={upload} />
             </FlexContainer>
         </Container>
     );

@@ -29,5 +29,5 @@ export const usePhotoPreview = () => {
         setError(PHOTO_ERRORS.UNREADABLE);
     };
 
-    return {photo, error, choose, clear, rejectUnreadable};
+    return {photo, error, setError, choose, clear, rejectUnreadable};
 };
