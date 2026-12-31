@@ -1,7 +1,7 @@
 import {createSlice, PayloadAction} from '@reduxjs/toolkit';
 import {loginUser, logoutUser, registerUser, refreshToken} from '@store/auth/thunks';
 import {GENERAL_ERROR_MSGS} from '@constants/errorMessages';
-import {AuthStatus, IAuthSliceState, ILoginSuccessRes} from '@store/auth/interfaces';
+import {AuthStatus, IAuthSliceState, ILoginSuccessRes, IUser} from '@store/auth/interfaces';
 
 const initialState: IAuthSliceState = {
     status: AuthStatus.Checking,
@@ -10,6 +10,8 @@ const initialState: IAuthSliceState = {
         fullName: '',
         username: '',
         email: '',
+        avatarKey: null,
+        avatarUrl: null,
     },
     token: '',
     loadings: {
@@ -38,6 +40,10 @@ export const authSlice = createSlice({
     reducers: {
         cleanErrorMessages: (state) => {
             state.errors = initialState.errors;
+        },
+        updateUser: (state, action: PayloadAction<IUser>) => {
+            if (action.payload.id !== state.user.id) return;
+            state.user = action.payload;
         },
     },
     extraReducers: (builder) => {
@@ -105,4 +111,4 @@ export const authSlice = createSlice({
     },
 });
 
-export const {cleanErrorMessages} = authSlice.actions;
+export const {cleanErrorMessages, updateUser} = authSlice.actions;

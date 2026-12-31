@@ -23,4 +23,7 @@ export const urlWeb = {
     reviewLike: 'review/:id/like',
     reviewComments: 'review/:id/comments',
     reviewComment: 'review/:id/comments/:commentId',
+    getMyProfile: 'user/me',
+    avatar: 'user/me/avatar',
+    uploadAvatar: 'user/me/avatar/upload',
 };

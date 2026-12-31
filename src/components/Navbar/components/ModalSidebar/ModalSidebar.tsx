@@ -2,12 +2,13 @@ import {useSelector} from 'react-redux';
 import {useLocation, useNavigate} from 'react-router';
 import React from 'react';
 import {RootState} from '@store/store';
-import {Modal, FlexContainer, LogoIcon, Icon, Image, Text} from '@components/index';
+import {Modal, FlexContainer, LogoIcon, Icon, Avatar, Button, Text} from '@components/index';
 import {
     ModalSidebarContainer,
     NavSidebarItem,
 } from '@components/Navbar/components/ModalSidebar/styles';
-import robotImg from '/assets/avatar-robot.jpg';
+import {getAvatarSrc} from '@helpers/getAvatarSrc';
+import {privateRoutes} from '@routes/routes';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
 import {NAVBAR_ARIA_LABELS, navbarRoutes} from '@components/Navbar/constants';
 import {ModalSidebarProps} from '@components/Navbar/components/interfaces';
@@ -16,6 +17,11 @@ export const ModalSidebar: React.FC<ModalSidebarProps> = ({isMenuOpen, setIsMenu
     const {pathname} = useLocation();
     const navigate = useNavigate();
     const {user} = useSelector((state: RootState) => state.auth);
+    const goTo = (route: string) => {
+        setIsMenuOpen(false);
+        navigate(route);
+    };
+
     return (
         <Modal isOpen={isMenuOpen} onCloseModal={() => setIsMenuOpen(false)}>
             <ModalSidebarContainer backgroundColorVariant="secondary" $isVisible={isMenuOpen}>
@@ -59,7 +65,7 @@ export const ModalSidebar: React.FC<ModalSidebarProps> = ({isMenuOpen, setIsMenu
                             $justifyContent="flex-start"
                             $borderRadius="unset"
                             $height="unset"
-                            onClick={() => navigate(item.route)}
+                            onClick={() => goTo(item.route)}
                         >
                             <Icon
                                 variant="muted"
@@ -72,33 +78,32 @@ export const ModalSidebar: React.FC<ModalSidebarProps> = ({isMenuOpen, setIsMenu
                     ))}
                 </FlexContainer>
 
-                <FlexContainer
-                    $padding="1.5rem"
-                    $borderTop="1px solid"
-                    $alignItems="center"
-                    $backgroundColor="inherit"
-                    $gap="1rem"
-                >
-                    <FlexContainer
-                        $height="32px"
-                        $width="32px"
-                        $borderRadius="50%"
-                        $overflow="hidden"
+                <FlexContainer $borderTop="1px solid" $backgroundColor="inherit">
+                    <Button
+                        variant="ghost"
+                        fullWidth
+                        $height="unset"
+                        $padding="1.5rem"
+                        $borderRadius="unset"
+                        $justifyContent="flex-start"
+                        $gap="1rem"
+                        onClick={() => goTo(privateRoutes.profile)}
+                        aria-label={NAVBAR_ARIA_LABELS.VIEW_PROFILE(user.fullName)}
                     >
-                        <Image src={robotImg} $objectFit="cover" alt="" />
-                    </FlexContainer>
-                    <FlexContainer
-                        $backgroundColor="inherit"
-                        $flexDirection="column"
-                        $gap="0.25rem"
-                    >
-                        <Text size="md" weight="bold">
-                            {user.fullName}
-                        </Text>
-                        <Text size="sm" variant="muted">
-                            {`@${user.username}`}
-                        </Text>
-                    </FlexContainer>
+                        <Avatar src={getAvatarSrc(user)} size="32px" alt="" />
+                        <FlexContainer
+                            $backgroundColor="inherit"
+                            $flexDirection="column"
+                            $gap="0.25rem"
+                        >
+                            <Text size="md" weight="bold">
+                                {user.fullName}
+                            </Text>
+                            <Text size="sm" variant="muted">
+                                {`@${user.username}`}
+                            </Text>
+                        </FlexContainer>
+                    </Button>
                 </FlexContainer>
             </ModalSidebarContainer>
         </Modal>

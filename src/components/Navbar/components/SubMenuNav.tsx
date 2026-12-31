@@ -8,11 +8,15 @@ import {publicRoutes} from '@routes/routes';
 import {SUB_MENU, subMenuRoutes} from '@components/Navbar/constants';
 import {SubMenuNavProps} from '@components/Navbar/components/interfaces';
 
-export const SubMenuNav = ({isVisible, subMenuRef}: SubMenuNavProps) => {
+export const SubMenuNav = ({isVisible, onClose, subMenuRef}: SubMenuNavProps) => {
     const {user} = useSelector((state: RootState) => state.auth);
     const dispatch: AppDispatch = useDispatch();
     const navigate = useNavigate();
     const name = user.fullName.split(' ')[0];
+    const goTo = (route: string) => {
+        onClose();
+        navigate(route);
+    };
     const onSignout = async () => {
         await dispatch(logoutUser());
         navigate(publicRoutes.login);
@@ -54,7 +58,7 @@ export const SubMenuNav = ({isVisible, subMenuRef}: SubMenuNavProps) => {
                         $padding="0.5rem 1rem"
                         $justifyContent="flex-start"
                         $borderRadius="unset"
-                        onClick={() => navigate(item.route)}
+                        onClick={() => goTo(item.route)}
                         leftIcon={<Icon variant="text" className={item.iconClassName} />}
                     >
                         <Text $fontSize="0.875rem" $letterSpacing="1px" $cursor="pointer">

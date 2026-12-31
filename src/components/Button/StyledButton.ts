@@ -17,20 +17,16 @@ export const StyledButton = styled.button<ButtonProps>`
     margin-top: ${(props) => props.$marginTop};
     gap: ${(props) => props.$gap};
 
-    /* Apply size styles */
     ${(props) => getSizeStyles(props.size ?? 'md')}
 
-    /* Apply variant styles */
     ${(props) => getVariantStyles(props.variant ?? 'primary', props.theme)}
 
-    /* Width handling */
     width: ${(props) => {
         if (props.$width) return props.$width;
         if (props.fullWidth) return '100%';
         return 'auto';
     }};
 
-    /* Override with custom props if provided */
     ${(props) =>
         props.$backGroundColor &&
         css`
@@ -76,7 +72,8 @@ export const StyledButton = styled.button<ButtonProps>`
             `}
     }
 
-    &:disabled {
+    &:disabled,
+    &[aria-disabled='true'] {
         background-color: ${(props) => props.$disabledBackGC ?? props.theme.colors.disabledButton};
         color: ${(props) => props.$disabledFontColor ?? props.theme.colors.darkGrey};
         cursor: not-allowed;

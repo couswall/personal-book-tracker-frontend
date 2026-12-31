@@ -10,6 +10,7 @@ export type NavbarItemsProps = SearchBarNavProps;
 
 export interface SubMenuNavProps {
     isVisible: boolean;
+    onClose: () => void;
     subMenuRef: RefObject<HTMLDivElement>;
 }
 

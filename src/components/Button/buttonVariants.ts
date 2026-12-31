@@ -51,7 +51,7 @@ export const getVariantStyles = (variant: ButtonVariant, theme: DefaultTheme) =>
             color: ${buttonTextColor};
             border: none;
 
-            &:hover:not(:disabled) {
+            &:hover:not(:disabled, [aria-disabled='true']) {
                 background-color: ${theme.colors.primaryHover};
             }
         `,
@@ -60,7 +60,7 @@ export const getVariantStyles = (variant: ButtonVariant, theme: DefaultTheme) =>
             color: ${buttonTextColor};
             border: none;
 
-            &:hover:not(:disabled) {
+            &:hover:not(:disabled, [aria-disabled='true']) {
                 background-color: ${theme.colors.secondaryColor}dd;
             }
         `,
@@ -69,7 +69,7 @@ export const getVariantStyles = (variant: ButtonVariant, theme: DefaultTheme) =>
             color: ${theme.colors.primaryColor};
             border: 2px solid ${theme.colors.primaryColor};
 
-            &:hover:not(:disabled) {
+            &:hover:not(:disabled, [aria-disabled='true']) {
                 background-color: ${theme.colors.primaryColor};
                 color: ${buttonTextColor};
             }
@@ -79,7 +79,7 @@ export const getVariantStyles = (variant: ButtonVariant, theme: DefaultTheme) =>
             color: ${theme.colors.text.theme};
             border: none;
 
-            &:hover:not(:disabled) {
+            &:hover:not(:disabled, [aria-disabled='true']) {
                 background-color: ${theme.colors.borderColor};
             }
         `,
@@ -88,7 +88,7 @@ export const getVariantStyles = (variant: ButtonVariant, theme: DefaultTheme) =>
             color: ${buttonTextColor};
             border: none;
 
-            &:hover:not(:disabled) {
+            &:hover:not(:disabled, [aria-disabled='true']) {
                 background-color: ${theme.colors.dangerHover};
             }
         `,
@@ -97,7 +97,7 @@ export const getVariantStyles = (variant: ButtonVariant, theme: DefaultTheme) =>
             color: ${buttonTextColor};
             border: none;
 
-            &:hover:not(:disabled) {
+            &:hover:not(:disabled, [aria-disabled='true']) {
                 background-color: ${theme.colors.successHover};
             }
         `,

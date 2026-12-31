@@ -15,6 +15,9 @@ export const endpoints = {
     addBookToBookshelf: 'bookshelfBook/addToBookshelf',
     updateReadingProgress: 'bookshelfBook/updateReadingProgress',
     getDashboard: 'dashboard',
+    getMyProfile: 'user/me',
+    avatar: 'user/me/avatar',
+    uploadAvatar: 'user/me/avatar/upload',
 };
 
 interface MockJsonOptions {
@@ -37,7 +40,14 @@ export const buildLoginSuccessBody = (userId = 1) => ({
     success: true,
     message: '',
     data: {
-        user: {id: userId, fullName: 'Jane Doe', username: 'jane', email: 'jane@test.com'},
+        user: {
+            id: userId,
+            fullName: 'Jane Doe',
+            username: 'jane',
+            email: 'jane@test.com',
+            avatarKey: null,
+            avatarUrl: null,
+        },
         token: 'e2e-token',
     },
 });

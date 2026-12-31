@@ -28,7 +28,14 @@ const buildAuthStore = (authOverrides?: Partial<ReturnType<typeof authSlice.getI
     createTestStore({auth: {...authSlice.getInitialState(), ...authOverrides}});
 
 const loginSuccessRes = {
-    user: {id: 1, fullName: 'Jane Doe', username: 'jane', email: 'jane@test.com'},
+    user: {
+        id: 1,
+        fullName: 'Jane Doe',
+        username: 'jane',
+        email: 'jane@test.com',
+        avatarKey: null,
+        avatarUrl: null,
+    },
     token: 'abc123',
 };
 

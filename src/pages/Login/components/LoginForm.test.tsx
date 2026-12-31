@@ -57,6 +57,8 @@ describe('LoginForm', () => {
                             fullName: 'Jane Doe',
                             username: 'jane',
                             email: 'jane@test.com',
+                            avatarKey: null,
+                            avatarUrl: null,
                         },
                         token: 'abc123',
                     },

@@ -77,6 +77,8 @@ const renderBookPage = () =>
                         fullName: 'Jane Doe',
                         username: 'jane',
                         email: 'jane@test.com',
+                        avatarKey: null,
+                        avatarUrl: null,
                     },
                     loadings: {
                         loginLoading: false,

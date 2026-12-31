@@ -5,15 +5,11 @@ export * from '@pages/Book/components/BookReviews/reviewComments.styled';
 export * from '@pages/Book/components/BookReviews/reviewAvatar.styled';
 export * from '@pages/Book/components/BookReviews/globalRating.styled';
 
-/* ── Community Reviews ── */
-
 export const ReviewsListBody = styled.div<{$isRefreshing: boolean}>`
     opacity: ${({$isRefreshing}) => ($isRefreshing ? 0.5 : 1)};
     pointer-events: ${({$isRefreshing}) => ($isRefreshing ? 'none' : 'auto')};
     transition: opacity 0.2s ease;
 `;
-
-/* ── Your Review ── */
 
 export const YourReviewCard = styled.div`
     background: linear-gradient(

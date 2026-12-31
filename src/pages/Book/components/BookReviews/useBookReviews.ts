@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
+import {getErrorMessage} from '@helpers/getErrorMessage';
 import {getBookReviews} from '@pages/Book/components/BookReviews/bookReviews.api';
 import {
     IReviewChanges,
@@ -6,11 +7,7 @@ import {
     IReviewListItem,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
 import {REVIEWS_PAGE_LIMIT} from '@pages/Book/components/BookReviews/bookReviews.constants';
-import {
-    appendUniqueById,
-    getErrorMessage,
-    getNextPage,
-} from '@pages/Book/components/BookReviews/bookReviews.utils';
+import {appendUniqueById, getNextPage} from '@pages/Book/components/BookReviews/bookReviews.utils';
 import {useLoadMore} from '@pages/Book/components/BookReviews/useLoadMore';
 import {useLatestRequest} from '@pages/Book/components/BookReviews/useLatestRequest';
 

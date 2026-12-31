@@ -8,4 +8,5 @@ export const privateRoutes = {
     myBooks: '/mybooks',
     search: '/search',
     book: '/book/:id',
+    profile: '/profile',
 };

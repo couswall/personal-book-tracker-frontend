@@ -1,13 +1,10 @@
 import {isApiErrorWithMessage, isApiErrorWithStatus} from '@api/apiError';
-import {API_ERROR_MSGS, GENERAL_ERROR_MSGS} from '@constants/errorMessages';
+import {API_ERROR_MSGS} from '@constants/errorMessages';
 import {BOOK_REVIEWS_TEXTS} from '@pages/Book/components/BookReviews/bookReviews.constants';
 import {
     ReviewSummaryState,
     StarRating,
 } from '@pages/Book/components/BookReviews/bookReviews.interfaces';
-
-export const getErrorMessage = (error: unknown): string =>
-    error instanceof Error ? error.message : GENERAL_ERROR_MSGS.SOMETHING_WENT_WRONG;
 
 export const isNotFoundError = (error: unknown): boolean => isApiErrorWithStatus(error, 404);
 

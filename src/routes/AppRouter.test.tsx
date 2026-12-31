@@ -4,12 +4,14 @@ import {http, HttpResponse} from 'msw';
 import {AppRouter} from '@routes/AppRouter';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
 import {HOME_TEXTS} from '@pages/Home/home.constants';
+import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {emptyDashboard} from '@pages/Home/home.fixtures';
 import {authSlice} from '@store/auth/authSlice';
 import {AuthStatus} from '@store/auth/interfaces';
 import {renderWithProviders} from '@src/testUtils/renderWithProviders';
 import {server} from '@src/testUtils/mswServer';
 import {apiUrl, urlWeb} from '@constants/apiEndpoints';
+import {privateRoutes} from '@routes/routes';
 
 const refreshFails = () =>
     http.post(`${apiUrl}${urlWeb.refreshToken}`, () =>
@@ -25,7 +27,14 @@ const refreshSucceeds = () =>
             success: true,
             message: '',
             data: {
-                user: {id: 1, fullName: 'Jane Doe', username: 'jane', email: 'jane@test.com'},
+                user: {
+                    id: 1,
+                    fullName: 'Jane Doe',
+                    username: 'jane',
+                    email: 'jane@test.com',
+                    avatarKey: null,
+                    avatarUrl: null,
+                },
                 token: 'new-access-token',
             },
         })
@@ -62,6 +71,19 @@ describe('AppRouter', () => {
                 {name: HOME_TEXTS.CURRENTLY_READING_TITLE},
                 {timeout: 10000}
             )
+        ).toBeInTheDocument();
+    }, 15000);
+
+    it('shows the profile page to a signed-in user', async () => {
+        server.use(
+            refreshSucceeds(),
+            http.get(`${apiUrl}${urlWeb.getMyProfile}`, () => new HttpResponse(null, {status: 500}))
+        );
+
+        renderWithProviders(<AppRouter />, {route: privateRoutes.profile});
+
+        expect(
+            await screen.findByRole('heading', {name: PROFILE_TEXTS.TITLE}, {timeout: 10000})
         ).toBeInTheDocument();
     }, 15000);
 
