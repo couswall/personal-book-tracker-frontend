@@ -13,7 +13,6 @@ export interface IDashboardShelf {
 }
 
 export interface IShelfBook {
-    /** The id the progress-update endpoint needs. */
     bookshelfBookId: number;
     apiBookId: string;
     title: string;

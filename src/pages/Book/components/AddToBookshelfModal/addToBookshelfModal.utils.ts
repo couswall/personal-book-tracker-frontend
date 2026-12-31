@@ -12,10 +12,7 @@ const getReadYear = (read: IRead): number => new Date(read.finishedAt).getUTCFul
 
 const uniqueYears = (reads: IRead[]): number[] => [...new Set(reads.map(getReadYear))];
 
-/**
- * Warning for the Remove confirmation. Removing a book from any shelf deletes all of its reads,
- * so this lists their years (and the challenge years). null = never finished, no warning block.
- */
+/** Removing a book from any shelf deletes all of its reads, so the warning lists their years. */
 export const getRemovalWarning = (reads: IRead[]): string[] | null => {
     if (reads.length === 0) return null;
     const lines = [REMOVAL_WARNING_TEXTS.DELETES_READS(uniqueYears(reads))];

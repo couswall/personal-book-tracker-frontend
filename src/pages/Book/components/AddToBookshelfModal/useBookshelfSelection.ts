@@ -13,14 +13,9 @@ export const useBookshelfSelection = ({
 }: IUseBookshelfSelectionParams) => {
     const {isLoading, alert, add, update, remove} = useBookshelfActions({bookId, onRefresh});
     const [targetShelfId, setTargetShelfId] = useState<number | null>(null);
-    /**
-     * The bookshelfBookId the Remove dialog was opened for. Tying it to that id (instead of a
-     * boolean) closes the dialog on its own if the book leaves the shelf some other way, and
-     * keeps it from reappearing if the book is added again later (which creates a new id).
-     */
+    // An id, not a boolean, so the dialog closes on its own if the book leaves the shelf another way.
     const [removeTargetId, setRemoveTargetId] = useState<number | null>(null);
 
-    /** undefined → the book is not in the library: "Add" mode. Otherwise "Move" mode. */
     const currentShelf = bookshelves.find((shelf) => shelf.isSelected);
     const isConfirmingRemove =
         removeTargetId !== null && currentShelf?.bookshelfBookId === removeTargetId;

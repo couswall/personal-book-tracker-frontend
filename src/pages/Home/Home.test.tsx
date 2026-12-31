@@ -16,7 +16,6 @@ import {UPDATE_PROGRESS_TEXTS} from '@pages/Book/components/UpdateProgressModal/
 
 const dashboardUrl = `${apiUrl}${urlWeb.getDashboard}`;
 
-/** Serves each response in order (repeating the last one) and counts the requests. */
 const mockDashboard = (...responses: Array<{status: number; body: Record<string, unknown>}>) => {
     const calls = {count: 0};
     server.use(
@@ -63,7 +62,6 @@ describe('Home', {timeout: 15000}, () => {
             'href',
             '/book/circe-2018'
         );
-        // Real percentage past 100 is shown; the message comes from the builder.
         expect(screen.getByText('110%')).toBeInTheDocument();
         expect(screen.getByText('22 of 20 books')).toBeInTheDocument();
         expect(screen.getByText('You reached your goal of 20 books!')).toBeInTheDocument();

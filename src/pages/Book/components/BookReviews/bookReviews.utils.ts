@@ -47,7 +47,6 @@ export const getEmptyReviewsText = (rating: StarRating | undefined): string =>
         ? BOOK_REVIEWS_TEXTS.NO_COMMUNITY_REVIEWS
         : BOOK_REVIEWS_TEXTS.NO_FILTERED_REVIEWS(rating);
 
-/** The live summary's average once it has loaded; until then, the one the book came with. */
 export const getAverageRating = (summaryState: ReviewSummaryState, bookAverage: number): number =>
     summaryState.status === 'ready' ? summaryState.summary.averageRating : bookAverage;
 

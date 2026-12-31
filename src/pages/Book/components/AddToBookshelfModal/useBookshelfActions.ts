@@ -21,7 +21,6 @@ export const useBookshelfActions = ({bookId, onRefresh}: IUseBookshelfActionsPar
         showAlert(message, 'danger');
     };
 
-    /** Reloads the book's status. Never throws: a failure is shown as an alert instead. */
     const refresh = async () => {
         try {
             await onRefresh();
@@ -30,7 +29,6 @@ export const useBookshelfActions = ({bookId, onRefresh}: IUseBookshelfActionsPar
         }
     };
 
-    /** Resolves true when the book ended up on the shelf, false otherwise. */
     const add = async (shelf: IBookshelfWithStatus) => {
         if (!bookId) return false;
         try {

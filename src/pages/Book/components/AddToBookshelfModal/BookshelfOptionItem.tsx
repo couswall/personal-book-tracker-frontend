@@ -7,11 +7,6 @@ import {IBookshelfOptionItemProps} from '@pages/Book/components/AddToBookshelfMo
 import {ADD_TO_BOOKSHELF_TEXTS} from '@pages/Book/components/AddToBookshelfModal/addToBookshelfModal.constants';
 import {getShelfIcon} from '@pages/Book/components/AddToBookshelfModal/addToBookshelfModal.utils';
 
-/**
- * Two distinct states: the shelf the book is on now (`option.isSelected`, muted + "Current"
- * badge) and the shelf the user just picked (`isTarget`, primary + spinner while it saves).
- * Once saved, the refresh makes the picked shelf the current one.
- */
 export const BookshelfOptionItem: React.FC<IBookshelfOptionItemProps> = ({
     option,
     isTarget,

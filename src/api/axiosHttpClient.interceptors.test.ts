@@ -20,7 +20,6 @@ describe('createPrivateClient with auth interceptors', () => {
     beforeEach(() => {
         accessToken = 'old-token';
         refreshAccessToken.mockReset();
-        // Simulates a slow refresh that stores a new access token.
         refreshAccessToken.mockImplementation(
             () =>
                 new Promise((resolve) => {
@@ -32,7 +31,6 @@ describe('createPrivateClient with auth interceptors', () => {
         );
     });
 
-    /** Answers 200 only to the new token, 401 to anything else, and counts requests. */
     const mockProtectedEndpoint = () => {
         const calls = {count: 0};
         server.use(

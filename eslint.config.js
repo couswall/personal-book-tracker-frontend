@@ -1,4 +1,3 @@
-// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
 import storybook from "eslint-plugin-storybook";
 
 import js from '@eslint/js';
@@ -9,7 +8,7 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-    {ignores: ['dist', 'vite.config.ts', 'vitest.config.ts', 'playwright.config.ts']},
+    {ignores: ['dist', '.claude', 'vite.config.ts', 'vitest.config.ts', 'playwright.config.ts']},
     {
         extends: [js.configs.recommended, ...tseslint.configs.recommended, prettier],
         files: ['**/*.{ts,tsx}'],
@@ -26,7 +25,6 @@ export default tseslint.config(
             'react-refresh': reactRefresh,
         },
         rules: {
-            // React
             ...reactHooks.configs.recommended.rules,
             'react-refresh/only-export-components': ['warn', {allowConstantExport: true}],
 
@@ -35,7 +33,6 @@ export default tseslint.config(
             '@typescript-eslint/consistent-type-assertions': ['error', {assertionStyle: 'never'}],
             'max-lines': ['error', {max: 210, skipBlankLines: true, skipComments: true}],
 
-            // TypeScript
             '@typescript-eslint/no-unused-vars': [
                 'error',
                 {argsIgnorePattern: '^_', varsIgnorePattern: '^_'},
@@ -45,7 +42,6 @@ export default tseslint.config(
             '@typescript-eslint/prefer-optional-chain': 'warn',
             '@typescript-eslint/no-inferrable-types': 'warn',
 
-            // General
             eqeqeq: ['error', 'always'],
             'no-var': 'error',
             'prefer-const': 'error',

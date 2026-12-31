@@ -117,16 +117,12 @@ export const Text = styled.p<ITypographyBaseProps>`
     opacity: ${(props) => props.$opacity};
     flex-shrink: ${(props) => props.$flexShrink};
 
-    /* Apply size styles */
     ${(props) => getSizeStyles(props.size || 'md', props.theme)}
 
-    /* Apply weight styles */
     ${(props) => getWeightStyles(props.weight || 'normal', props.theme)}
 
-    /* Apply variant styles */
     ${(props) => getVariantStyles(props.variant || 'default', props.theme)}
 
-    /* Override with custom props if provided */
     ${(props) =>
         props.$fontSize &&
         css`

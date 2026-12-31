@@ -9,3 +9,7 @@ export interface ICoverBookImgProps {
     onClick?: () => void;
     cursor?: string;
 }
+
+export interface IBookPageProps {
+    id: string;
+}

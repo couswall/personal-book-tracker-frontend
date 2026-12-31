@@ -73,7 +73,6 @@ export interface IRemoveConfirmationViewProps {
     bookAuthors: string[];
     coverImageUrl: string | null;
     isCompleted: boolean;
-    /** null = nothing to warn about, so no warning block is rendered. */
     warningLines: string[] | null;
     isLoading: boolean;
     onCancel: () => void;

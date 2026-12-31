@@ -42,11 +42,9 @@ interface IBuildChallengeMessageParams {
     goal: number;
     booksThisMonth: number;
     progress: IChallengeProgress;
-    /** Defaults to the browser's locale; tests pin it. */
     locale?: string;
 }
 
-/** Builds the motivational sentence from the API's facts, skipping any part without data. */
 export const buildChallengeMessage = ({
     goal,
     booksThisMonth,

@@ -78,13 +78,10 @@ export const Icon = styled.i<IconProps>`
     display: ${(props) => props.$display};
     transition: color 0.2s ease;
 
-    /* Apply size styles */
     ${(props) => getSizeStyles(props.size || 'sm')}
 
-    /* Apply variant styles */
     ${(props) => getVariantStyles(props.variant || 'primary', props.theme)}
 
-    /* Override with custom props if provided */
     ${(props) =>
         props.$fontColor &&
         css`

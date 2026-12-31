@@ -52,7 +52,6 @@ export const buildLoginSuccessBody = (userId = 1) => ({
     },
 });
 
-/** A brand-new user's dashboard: empty shelves and no reading challenge. */
 export const emptyDashboardBody = {
     success: true,
     message: 'Dashboard fetched successfully',
@@ -76,7 +75,6 @@ export const emptyDashboardBody = {
     },
 };
 
-/** Fills in and submits the login form (without mocking anything). */
 export const submitLoginForm = async (page: Page) => {
     await page.goto(publicRoutes.login);
     await page.getByPlaceholder(LOGIN_PAGE.FIELDS.EMAIL_USERNAME.PLACEHOLDER).fill('jane');
@@ -118,7 +116,6 @@ export const mockSession = async (page: Page, userId = 1) => {
     });
 };
 
-/** Logs in with mocked auth and lands on the Home dashboard, which loads from /api/dashboard. */
 export const loginToDashboard = async (page: Page, userId = 1) => {
     await mockSession(page, userId);
     await mockJson(page, endpoints.getDashboard, emptyDashboardBody, {method: 'GET'});
