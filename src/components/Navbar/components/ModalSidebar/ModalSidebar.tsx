@@ -7,6 +7,7 @@ import {
     ModalSidebarContainer,
     NavSidebarItem,
 } from '@components/Navbar/components/ModalSidebar/styles';
+import {getAvatarSrc} from '@helpers/getAvatarSrc';
 import {privateRoutes} from '@routes/routes';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
 import {NAVBAR_ARIA_LABELS, navbarRoutes} from '@components/Navbar/constants';
@@ -89,7 +90,7 @@ export const ModalSidebar: React.FC<ModalSidebarProps> = ({isMenuOpen, setIsMenu
                         onClick={() => goTo(privateRoutes.profile)}
                         aria-label={NAVBAR_ARIA_LABELS.VIEW_PROFILE(user.fullName)}
                     >
-                        <Avatar user={user} size="32px" alt="" />
+                        <Avatar src={getAvatarSrc(user)} size="32px" alt="" />
                         <FlexContainer
                             $backgroundColor="inherit"
                             $flexDirection="column"

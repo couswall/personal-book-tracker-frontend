@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
-import {AVATAR_IMAGES, AVATAR_KEYS, DEFAULT_AVATAR} from '@constants/avatars';
-import {getAvatarSrc} from '@helpers/getAvatarSrc';
+import {AVATAR_KEYS, DEFAULT_AVATAR} from '@constants/avatars';
+import {getAvatarSrc, getBuiltInAvatarSrc} from '@helpers/getAvatarSrc';
 
 const uploadedUrl = 'https://res.cloudinary.com/demo/image/upload/v1/avatar.webp';
 
@@ -14,7 +14,7 @@ describe('getAvatarSrc', () => {
     });
 
     it.each(AVATAR_KEYS)('uses the built-in image for "%s"', (avatarKey) => {
-        expect(getAvatarSrc({avatarUrl: null, avatarKey})).toBe(AVATAR_IMAGES[avatarKey]);
+        expect(getAvatarSrc({avatarUrl: null, avatarKey})).toBe(getBuiltInAvatarSrc(avatarKey));
     });
 
     it('uses the default avatar when nothing is set', () => {

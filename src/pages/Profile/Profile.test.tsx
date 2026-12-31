@@ -3,7 +3,8 @@ import {screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {delay, http, HttpResponse} from 'msw';
 import {apiUrl, urlWeb} from '@constants/apiEndpoints';
-import {AVATAR_IMAGES, AVATAR_KEYS, AvatarKey, DEFAULT_AVATAR} from '@constants/avatars';
+import {AVATAR_KEYS, AvatarKey, DEFAULT_AVATAR} from '@constants/avatars';
+import {getBuiltInAvatarSrc} from '@helpers/getAvatarSrc';
 import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {
     createGate,
@@ -38,7 +39,7 @@ describe('Profile', () => {
         AVATAR_KEYS.forEach((key) =>
             expect(getOption(key)).toHaveAttribute('aria-pressed', 'false')
         );
-        expect(getResetButton()).toBeDisabled();
+        expect(getResetButton()).toHaveAttribute('aria-disabled', 'true');
     });
 
     it('refreshes the stored user from the API', async () => {
@@ -46,7 +47,7 @@ describe('Profile', () => {
         renderProfile();
 
         await waitFor(() => expect(getOption('luna')).toHaveAttribute('aria-pressed', 'true'));
-        expect(getCurrentAvatar()).toHaveAttribute('src', AVATAR_IMAGES.luna);
+        expect(getCurrentAvatar()).toHaveAttribute('src', getBuiltInAvatarSrc('luna'));
     });
 
     it('saves the clicked avatar, updates the store and ignores clicks while saving', async () => {
@@ -69,7 +70,7 @@ describe('Profile', () => {
 
         await waitFor(() => expect(getOption('luna')).toHaveAttribute('aria-pressed', 'true'));
         expect(store.getState().auth.user).toEqual(janeWithLuna);
-        expect(getResetButton()).toBeEnabled();
+        expect(getResetButton()).not.toHaveAttribute('aria-disabled');
 
         await user.click(getOption('luna'));
         expect(bodies).toEqual([{avatarKey: 'luna'}]);
@@ -83,7 +84,8 @@ describe('Profile', () => {
 
         await waitFor(() => expect(getCurrentAvatar()).toHaveAttribute('src', DEFAULT_AVATAR));
         expect(store.getState().auth.user.avatarKey).toBeNull();
-        expect(getResetButton()).toBeDisabled();
+        expect(getResetButton()).toHaveFocus();
+        expect(getResetButton()).toHaveAttribute('aria-disabled', 'true');
     });
 
     it('shows the API error, keeps the current avatar and lets the user retry', async () => {

@@ -1,35 +1,28 @@
-import {ComponentProps} from 'react';
 import {describe, expect, it} from 'vitest';
 import {fireEvent, render, screen} from '@testing-library/react';
 import {Avatar} from '@components/Avatar/index';
-import {AVATAR_IMAGES, DEFAULT_AVATAR} from '@constants/avatars';
+import {DEFAULT_AVATAR} from '@constants/avatars';
 
-const user: ComponentProps<typeof Avatar>['user'] = {
-    fullName: 'Jane Doe',
-    avatarKey: null,
-    avatarUrl: null,
-};
-const brokenUrl = 'https://example.com/broken.webp';
-const brokenUser = {...user, avatarUrl: brokenUrl};
-const lunaUser: typeof user = {...user, avatarKey: 'luna'};
+const src = 'https://example.com/jane.webp';
+const brokenSrc = 'https://example.com/broken.webp';
 
 const getImage = () => screen.getByRole('img', {name: 'Jane Doe'});
 
 describe('Avatar', () => {
-    it('shows the image chosen by the user, named after them', () => {
-        render(<Avatar user={lunaUser} size="32px" />);
+    it('shows the given image', () => {
+        render(<Avatar src={src} size="32px" alt="Jane Doe" />);
 
-        expect(getImage()).toHaveAttribute('src', AVATAR_IMAGES.luna);
+        expect(getImage()).toHaveAttribute('src', src);
     });
 
     it('can be decorative', () => {
-        render(<Avatar user={user} size="32px" alt="" />);
+        render(<Avatar src={src} size="32px" alt="" />);
 
         expect(screen.getByRole('presentation')).toHaveAttribute('alt', '');
     });
 
     it('falls back to the default avatar when the image fails to load', () => {
-        render(<Avatar user={brokenUser} size="32px" />);
+        render(<Avatar src={brokenSrc} size="32px" alt="Jane Doe" />);
 
         fireEvent.error(getImage());
 
@@ -37,13 +30,13 @@ describe('Avatar', () => {
     });
 
     it('tries again every time the image changes after a failure', () => {
-        const {rerender} = render(<Avatar user={brokenUser} size="32px" />);
+        const {rerender} = render(<Avatar src={brokenSrc} size="32px" alt="Jane Doe" />);
         fireEvent.error(getImage());
 
-        rerender(<Avatar user={lunaUser} size="32px" />);
-        expect(getImage()).toHaveAttribute('src', AVATAR_IMAGES.luna);
+        rerender(<Avatar src={src} size="32px" alt="Jane Doe" />);
+        expect(getImage()).toHaveAttribute('src', src);
 
-        rerender(<Avatar user={brokenUser} size="32px" />);
-        expect(getImage()).toHaveAttribute('src', brokenUrl);
+        rerender(<Avatar src={brokenSrc} size="32px" alt="Jane Doe" />);
+        expect(getImage()).toHaveAttribute('src', brokenSrc);
     });
 });

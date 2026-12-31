@@ -1,19 +1,8 @@
-export type AvatarKey =
-    | 'reader'
-    | 'felix'
-    | 'aneka'
-    | 'milo'
-    | 'luna'
-    | 'oliver'
-    | 'sofia'
-    | 'leo'
-    | 'maya'
-    | 'nico'
-    | 'iris'
-    | 'theo';
+const defineAvatarKeys = <Key extends string>(...keys: Key[]): readonly Key[] => keys;
 
 // Must match the AvatarKey enum in the backend, in the same order.
-export const AVATAR_KEYS: readonly AvatarKey[] = [
+// Each key needs an image in public/assets/avatars/<key>.webp.
+export const AVATAR_KEYS = defineAvatarKeys(
     'reader',
     'felix',
     'aneka',
@@ -25,23 +14,10 @@ export const AVATAR_KEYS: readonly AvatarKey[] = [
     'maya',
     'nico',
     'iris',
-    'theo',
-];
+    'theo'
+);
 
-export const AVATAR_IMAGES: Record<AvatarKey, string> = {
-    reader: '/assets/avatars/reader.webp',
-    felix: '/assets/avatars/felix.webp',
-    aneka: '/assets/avatars/aneka.webp',
-    milo: '/assets/avatars/milo.webp',
-    luna: '/assets/avatars/luna.webp',
-    oliver: '/assets/avatars/oliver.webp',
-    sofia: '/assets/avatars/sofia.webp',
-    leo: '/assets/avatars/leo.webp',
-    maya: '/assets/avatars/maya.webp',
-    nico: '/assets/avatars/nico.webp',
-    iris: '/assets/avatars/iris.webp',
-    theo: '/assets/avatars/theo.webp',
-};
+export type AvatarKey = (typeof AVATAR_KEYS)[number];
 
 export const DEFAULT_AVATAR = '/assets/avatar-robot.jpg';
 

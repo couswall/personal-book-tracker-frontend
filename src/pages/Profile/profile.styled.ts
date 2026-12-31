@@ -11,20 +11,11 @@ export const AvatarOptionButton = styled(Button).attrs({variant: 'ghost'})<{$isS
     border-radius: 50%;
 
     &[aria-disabled='true'] {
-        cursor: not-allowed;
-        opacity: 0.6;
+        background-color: transparent;
     }
 
     &[aria-busy='true'] {
         opacity: 1;
-    }
-`;
-
-// The upload buttons use aria-disabled, so keyboard focus isn't lost while saving.
-export const UploadButton = styled(Button)`
-    &[aria-disabled='true'] {
-        cursor: not-allowed;
-        opacity: 0.6;
     }
 `;
 

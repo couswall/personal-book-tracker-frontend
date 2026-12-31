@@ -1,5 +1,6 @@
 import {Avatar, Icon} from '@components/index';
 import {ButtonSpinner} from '@components/Button/StyledButton';
+import {getBuiltInAvatarSrc} from '@helpers/getAvatarSrc';
 import {IAvatarOptionProps} from '@pages/Profile/profile.interfaces';
 import {AvatarOptionButton, OptionBadge} from '@pages/Profile/profile.styled';
 import {getAvatarLabel} from '@pages/Profile/profile.utils';
@@ -12,10 +13,9 @@ export const AvatarOption = ({
     onSelect,
 }: IAvatarOptionProps) => {
     const handleClick = () => {
-        if (!isDisabled && !isSelected) onSelect(avatarKey);
+        if (!isSelected) onSelect(avatarKey);
     };
 
-    // aria-disabled instead of disabled, so keyboard focus stays here while saving.
     return (
         <AvatarOptionButton
             type="button"
@@ -26,7 +26,7 @@ export const AvatarOption = ({
             aria-busy={isSaving}
             onClick={handleClick}
         >
-            <Avatar user={{fullName: '', avatarKey, avatarUrl: null}} size="72px" alt="" />
+            <Avatar src={getBuiltInAvatarSrc(avatarKey)} size="72px" alt="" />
             {(isSaving || isSelected) && (
                 <OptionBadge aria-hidden="true">
                     {isSaving ? (

@@ -1,19 +1,21 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
+import {DEFAULT_AVATAR} from '@constants/avatars';
+import {getBuiltInAvatarSrc} from '@helpers/getAvatarSrc';
 import {Avatar} from './index';
-
-const user = {fullName: 'Ada Lovelace', avatarKey: null, avatarUrl: null};
 
 const meta: Meta<typeof Avatar> = {
     title: 'Components/Avatar',
     component: Avatar,
     tags: ['autodocs'],
     argTypes: {
+        src: {control: 'text'},
         size: {control: 'text'},
         alt: {control: 'text'},
     },
     args: {
-        user,
+        src: DEFAULT_AVATAR,
         size: '96px',
+        alt: 'Ada Lovelace',
     },
 };
 
@@ -21,7 +23,5 @@ export default meta;
 type Story = StoryObj<typeof Avatar>;
 
 export const Default: Story = {};
-export const BuiltIn: Story = {args: {user: {...user, avatarKey: 'luna'}}};
-export const Uploaded: Story = {
-    args: {user: {...user, avatarUrl: '/assets/avatars/theo.webp'}},
-};
+export const BuiltIn: Story = {args: {src: getBuiltInAvatarSrc('luna')}};
+export const FailedImage: Story = {args: {src: '/assets/avatars/missing.webp'}};

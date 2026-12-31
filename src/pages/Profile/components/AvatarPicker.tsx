@@ -48,7 +48,7 @@ export const AvatarPicker = ({
                     variant="outline"
                     size="sm"
                     $disabledBackGC="transparent"
-                    disabled={isDefault || isSaving}
+                    aria-disabled={isDefault || isSaving}
                     loading={pendingChange === 'default'}
                     loadingText={PROFILE_TEXTS.SAVING}
                     onClick={onReset}

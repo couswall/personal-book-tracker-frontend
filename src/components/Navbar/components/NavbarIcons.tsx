@@ -7,6 +7,7 @@ import {FlexContainer, Icon, Avatar, Button} from '@components/index';
 import {SubMenuNav} from '@components/Navbar/components/index';
 import {SearchingNavbar} from '@components/Navbar/components/SearchingNavbar/SearchingNavbar';
 import {toggleDarkMode} from '@store/index';
+import {getAvatarSrc} from '@helpers/getAvatarSrc';
 import {privateRoutes} from '@routes/routes';
 import {NAVBAR_ARIA_LABELS} from '@components/Navbar/constants';
 
@@ -71,7 +72,7 @@ export const NavbarIcons = () => {
                     onClick={() => setShowSubNav(!showSubNav)}
                     aria-label={NAVBAR_ARIA_LABELS.OPEN_ACCOUNT_MENU}
                 >
-                    <Avatar user={user} size="32px" alt="" />
+                    <Avatar src={getAvatarSrc(user)} size="32px" alt="" />
                     <Icon variant="muted" className="fa-solid fa-angle-down" size="md" />
                 </Button>
                 <SubMenuNav

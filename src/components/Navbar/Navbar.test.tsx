@@ -7,7 +7,8 @@ import {server} from '@src/testUtils/mswServer';
 import {apiUrl, urlWeb} from '@constants/apiEndpoints';
 import {Navbar} from '@components/Navbar/Navbar';
 import {NAVBAR_ARIA_LABELS, SUB_MENU} from '@components/Navbar/constants';
-import {AVATAR_IMAGES, DEFAULT_AVATAR} from '@constants/avatars';
+import {DEFAULT_AVATAR} from '@constants/avatars';
+import {getBuiltInAvatarSrc} from '@helpers/getAvatarSrc';
 import {LOGIN_PAGE} from '@pages/Login/login.constants';
 import {privateRoutes} from '@routes/routes';
 import {authSlice, updateUser} from '@store/auth/authSlice';
@@ -62,7 +63,7 @@ describe('Navbar', () => {
         expect(screen.getByText('Jane')).toBeInTheDocument();
     });
 
-    it("shows the signed-in user's avatar and updates it when the user changes", async () => {
+    it("shows the signed-in user's avatar and updates it when the user changes", () => {
         const {store} = renderWithProviders(<Navbar />, {
             preloadedState: {auth: authenticatedState},
         });
@@ -80,7 +81,7 @@ describe('Navbar', () => {
 
         expect(within(accountMenu).getByRole('presentation')).toHaveAttribute(
             'src',
-            AVATAR_IMAGES.luna
+            getBuiltInAvatarSrc('luna')
         );
     });
 
@@ -99,7 +100,9 @@ describe('Navbar', () => {
 
         const avatars = screen.getAllByRole('presentation');
         expect(avatars).toHaveLength(2);
-        avatars.forEach((avatar) => expect(avatar).toHaveAttribute('src', AVATAR_IMAGES.luna));
+        avatars.forEach((avatar) =>
+            expect(avatar).toHaveAttribute('src', getBuiltInAvatarSrc('luna'))
+        );
     });
 
     it('opens the profile page from the account menu and closes the menu', async () => {

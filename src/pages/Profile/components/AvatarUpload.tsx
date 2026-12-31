@@ -1,12 +1,10 @@
 import {ChangeEvent, useRef} from 'react';
-import {FlexContainer, Image, Text} from '@components/index';
-import {ButtonSpinner} from '@components/Button/StyledButton';
+import {Button, FlexContainer, Image, Text} from '@components/index';
 import {AVATAR_UPLOAD} from '@constants/avatars';
 import {ProfileSection} from '@pages/Profile/components/ProfileSection';
 import {usePhotoPreview} from '@pages/Profile/hooks/usePhotoPreview';
 import {PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {IAvatarUploadProps} from '@pages/Profile/profile.interfaces';
-import {UploadButton} from '@pages/Profile/profile.styled';
 
 export const AvatarUpload = ({
     pendingChange,
@@ -38,12 +36,11 @@ export const AvatarUpload = ({
     };
 
     const handleSave = async () => {
-        if (isSaving || !photo) return;
+        if (!photo) return;
         if (await onUpload(photo.file)) closePreview();
     };
 
     const handleCancel = () => {
-        if (isUploading) return;
         onClearError();
         closePreview();
     };
@@ -78,37 +75,39 @@ export const AvatarUpload = ({
                 </Text>
             )}
             <FlexContainer $gap="0.75rem" $flexWrap="wrap" $backgroundColor="transparent">
-                <UploadButton
+                <Button
                     ref={chooseRef}
                     type="button"
                     variant="outline"
                     size="sm"
+                    $disabledBackGC="transparent"
                     aria-disabled={isUploading}
-                    onClick={() => !isUploading && inputRef.current?.click()}
+                    onClick={() => inputRef.current?.click()}
                 >
                     {photo ? PROFILE_TEXTS.CHOOSE_ANOTHER_PHOTO : PROFILE_TEXTS.CHOOSE_PHOTO}
-                </UploadButton>
+                </Button>
                 {photo && (
                     <FlexContainer ref={actionsRef} $gap="0.75rem" $backgroundColor="transparent">
-                        <UploadButton
+                        <Button
                             type="button"
                             size="sm"
                             aria-disabled={isSaving}
-                            aria-busy={isUploading}
-                            leftIcon={isUploading && <ButtonSpinner aria-hidden="true" />}
+                            loading={isUploading}
+                            loadingText={PROFILE_TEXTS.UPLOADING}
                             onClick={handleSave}
                         >
-                            {isUploading ? PROFILE_TEXTS.UPLOADING : PROFILE_TEXTS.SAVE_PHOTO}
-                        </UploadButton>
-                        <UploadButton
+                            {PROFILE_TEXTS.SAVE_PHOTO}
+                        </Button>
+                        <Button
                             type="button"
                             variant="ghost"
                             size="sm"
+                            $disabledBackGC="transparent"
                             aria-disabled={isUploading}
                             onClick={handleCancel}
                         >
                             {PROFILE_TEXTS.CANCEL}
-                        </UploadButton>
+                        </Button>
                     </FlexContainer>
                 )}
             </FlexContainer>

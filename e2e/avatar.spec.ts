@@ -1,7 +1,8 @@
 import {expect, Locator, Page, test} from '@playwright/test';
 import {buildLoginSuccessBody, endpoints, loginToDashboard, mockJson} from './mocks/api';
 import {NAVBAR_ARIA_LABELS} from '@components/Navbar/constants';
-import {AVATAR_IMAGES, AVATAR_KEYS, AVATAR_UPLOAD, DEFAULT_AVATAR} from '@constants/avatars';
+import {AVATAR_KEYS, AVATAR_UPLOAD, DEFAULT_AVATAR} from '@constants/avatars';
+import {getBuiltInAvatarSrc} from '@helpers/getAvatarSrc';
 import {PHOTO_ERRORS, PROFILE_TEXTS} from '@pages/Profile/profile.constants';
 import {getAvatarLabel} from '@pages/Profile/profile.utils';
 
@@ -37,14 +38,13 @@ const expectLoadedImage = (image: Locator, src: string) =>
         .toEqual({src, isLoaded: true});
 
 test.describe('Profile avatar', () => {
-    test('loads the 12 built-in images', async ({page}) => {
+    test('loads every built-in image', async ({page}) => {
         await mockJson(page, endpoints.getMyProfile, userBody(), {method: 'GET'});
         await openProfile(page);
 
-        expect(AVATAR_KEYS).toHaveLength(12);
         for (const key of AVATAR_KEYS) {
             const option = page.getByRole('button', {name: getAvatarLabel(key)});
-            await expectLoadedImage(option.locator('img'), AVATAR_IMAGES[key]);
+            await expectLoadedImage(option.locator('img'), getBuiltInAvatarSrc(key));
         }
     });
 
@@ -62,7 +62,7 @@ test.describe('Profile avatar', () => {
 
         expect(request.postDataJSON()).toEqual({avatarKey: 'luna'});
         await expect(luna).toHaveAttribute('aria-pressed', 'true');
-        await expectLoadedImage(navbarImage(page), AVATAR_IMAGES.luna);
+        await expectLoadedImage(navbarImage(page), getBuiltInAvatarSrc('luna'));
     });
 
     test('previews a photo and uploads it', async ({page}) => {
@@ -130,7 +130,7 @@ test.describe('Profile avatar', () => {
         });
         await mockJson(page, endpoints.avatar, userBody(), {method: 'DELETE'});
         await openProfile(page);
-        await expectLoadedImage(navbarImage(page), AVATAR_IMAGES.luna);
+        await expectLoadedImage(navbarImage(page), getBuiltInAvatarSrc('luna'));
 
         const useDefault = page.getByRole('button', {name: PROFILE_TEXTS.USE_DEFAULT});
         await useDefault.click();

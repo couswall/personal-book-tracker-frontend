@@ -72,7 +72,8 @@ export const StyledButton = styled.button<ButtonProps>`
             `}
     }
 
-    &:disabled {
+    &:disabled,
+    &[aria-disabled='true'] {
         background-color: ${(props) => props.$disabledBackGC ?? props.theme.colors.disabledButton};
         color: ${(props) => props.$disabledFontColor ?? props.theme.colors.darkGrey};
         cursor: not-allowed;
